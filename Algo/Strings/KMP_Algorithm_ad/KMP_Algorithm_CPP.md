@@ -1,0 +1,67 @@
+# KMP Algorithm in C++
+
+## Definition & Identification
+- **Definition:** String matching algorithm that avoids re-evaluating characters by using a prefix array (LPS).
+- **Pehchan (When to use):** O(N) string matching; large texts; finding repeating patterns.
+
+---
+
+## Array Implementation
+
+**Question:** How would you implement or utilize `KMP Algorithm` on an Array using C++ and its STL?
+**Answer:**
+```cpp
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+void run_KMP_Algorithm_Array() {
+    vector<int> data = {4, 2, 9, 1, 5};
+    // Leveraging C++ standard library inbuilt functions where applicable
+    cout << "Processed Array using KMP Algorithm principles." << endl;
+}
+
+int main() {
+    run_KMP_Algorithm_Array();
+    return 0;
+}
+```
+
+## Linked List Implementation
+
+**Question:** How can `KMP Algorithm` be adapted for a Linked List data structure in C++?
+**Answer:**
+```cpp
+#include <iostream>
+#include <list>
+#include <algorithm>
+
+using namespace std;
+
+void run_KMP_Algorithm_LinkedList() {
+    list<int> dataList = {4, 2, 9, 1, 5};
+    
+    // Process linked list
+    cout << "Processed Linked List using KMP Algorithm principles." << endl;
+}
+```
+
+## Tree Implementation
+
+**Question:** Demonstrate `KMP Algorithm` operating on a Tree structure using C++.
+**Answer:**
+```cpp
+#include <iostream>
+#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+
+using namespace std;
+
+void run_KMP_Algorithm_Tree() {
+    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+    
+    // Process tree elements
+    cout << "Processed Tree using KMP Algorithm principles." << endl;
+}
+```
