@@ -19,16 +19,30 @@
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
-void sieve_of_eratosthenes_on_array(int arr[], int n) {
-    // Implement Sieve of Eratosthenes logic for Array
-    printf("Executing Sieve of Eratosthenes on Array...\n");
+void sieve_of_eratosthenes_on_array(int n) {
+    bool* is_prime = (bool*)malloc((n + 1) * sizeof(bool));
+    for (int i = 0; i <= n; i++) is_prime[i] = true;
+    is_prime[0] = is_prime[1] = false;
+    
+    for (int p = 2; p * p <= n; p++) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= n; i += p)
+                is_prime[i] = false;
+        }
+    }
+    
+    printf("Primes up to %d in Array: ", n);
+    for (int p = 2; p <= n; p++) {
+        if (is_prime[p]) printf("%d ", p);
+    }
+    printf("\n");
+    free(is_prime);
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    sieve_of_eratosthenes_on_array(arr, n);
+    sieve_of_eratosthenes_on_array(50);
     return 0;
 }
 ```
@@ -37,15 +51,52 @@ int main() {
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 struct Node {
     int data;
     struct Node* next;
 };
 
-void sieve_of_eratosthenes_on_linked_list(struct Node* head) {
-    // Implement Sieve of Eratosthenes logic for Linked List
-    printf("Executing Sieve of Eratosthenes on Linked List...\n");
+void sieve_of_eratosthenes_on_linked_list(int n) {
+    bool* is_prime = (bool*)malloc((n + 1) * sizeof(bool));
+    for (int i = 0; i <= n; i++) is_prime[i] = true;
+    is_prime[0] = is_prime[1] = false;
+    
+    for (int p = 2; p * p <= n; p++) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= n; i += p)
+                is_prime[i] = false;
+        }
+    }
+    
+    struct Node* head = NULL;
+    struct Node* tail = NULL;
+    for (int p = 2; p <= n; p++) {
+        if (is_prime[p]) {
+            struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+            newNode->data = p;
+            newNode->next = NULL;
+            if (head == NULL) {
+                head = newNode;
+                tail = newNode;
+            } else {
+                tail->next = newNode;
+                tail = newNode;
+            }
+        }
+    }
+    
+    printf("Primes in Linked List: ");
+    struct Node* curr = head;
+    while (curr != NULL) {
+        printf("%d ", curr->data);
+        struct Node* temp = curr;
+        curr = curr->next;
+        free(temp);
+    }
+    printf("\n");
+    free(is_prime);
 }
 ```
 
@@ -53,21 +104,64 @@ void sieve_of_eratosthenes_on_linked_list(struct Node* head) {
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 struct TreeNode {
     int data;
     struct TreeNode *left, *right;
 };
 
-void sieve_of_eratosthenes_on_tree(struct TreeNode* root) {
-    // Implement Sieve of Eratosthenes logic for Tree
-    printf("Executing Sieve of Eratosthenes on Tree...\n");
+struct TreeNode* insert(struct TreeNode* root, int data) {
+    if (root == NULL) {
+        struct TreeNode* newNode = (struct TreeNode*)malloc(sizeof(struct TreeNode));
+        newNode->data = data;
+        newNode->left = newNode->right = NULL;
+        return newNode;
+    }
+    if (data < root->data) root->left = insert(root->left, data);
+    else root->right = insert(root->right, data);
+    return root;
+}
+
+void inorder(struct TreeNode* root) {
+    if (root != NULL) {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+void sieve_of_eratosthenes_on_tree(int n) {
+    bool* is_prime = (bool*)malloc((n + 1) * sizeof(bool));
+    for (int i = 0; i <= n; i++) is_prime[i] = true;
+    is_prime[0] = is_prime[1] = false;
+    
+    for (int p = 2; p * p <= n; p++) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= n; i += p)
+                is_prime[i] = false;
+        }
+    }
+    
+    struct TreeNode* root = NULL;
+    for (int p = 2; p <= n; p++) {
+        if (is_prime[p]) {
+            root = insert(root, p);
+        }
+    }
+    
+    printf("Primes in Tree: ");
+    inorder(root);
+    printf("\n");
+    
+    // Memory cleanup omitted for brevity
+    free(is_prime);
 }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O(N log log N) to generate.
+- **Space Complexity:** O(N) for boolean array and data structures.
 
 ## Positives and Negatives
 ### Positives:

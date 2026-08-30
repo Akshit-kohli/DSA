@@ -17,10 +17,29 @@
 
 using namespace std;
 
+struct Activity {
+    int start, end;
+};
+
+bool compareActivity(Activity a, Activity b) {
+    return a.end < b.end;
+}
+
 void run_Activity_Selection_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Activity Selection principles." << endl;
+    vector<Activity> activities = {{5, 9}, {1, 2}, {3, 4}, {0, 6}, {5, 7}, {8, 9}};
+    
+    sort(activities.begin(), activities.end(), compareActivity);
+    
+    cout << "Selected Activities (Array): \n";
+    int i = 0;
+    cout << "(" << activities[i].start << ", " << activities[i].end << ")\n";
+    
+    for (int j = 1; j < activities.size(); j++) {
+        if (activities[j].start >= activities[i].end) {
+            cout << "(" << activities[j].start << ", " << activities[j].end << ")\n";
+            i = j;
+        }
+    }
 }
 
 int main() {
@@ -36,15 +55,34 @@ int main() {
 ```cpp
 #include <iostream>
 #include <list>
-#include <algorithm>
 
 using namespace std;
 
+struct Activity {
+    int start, end;
+};
+
+bool compareActivity(const Activity& a, const Activity& b) {
+    return a.end < b.end;
+}
+
 void run_Activity_Selection_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
+    list<Activity> activities = {{5, 9}, {1, 2}, {3, 4}, {0, 6}, {5, 7}, {8, 9}};
     
-    // Process linked list
-    cout << "Processed Linked List using Activity Selection principles." << endl;
+    activities.sort(compareActivity);
+    
+    cout << "Selected Activities (Linked List): \n";
+    auto it = activities.begin();
+    cout << "(" << it->start << ", " << it->end << ")\n";
+    
+    auto prev = it;
+    ++it;
+    for (; it != activities.end(); ++it) {
+        if (it->start >= prev->end) {
+            cout << "(" << it->start << ", " << it->end << ")\n";
+            prev = it;
+        }
+    }
 }
 ```
 
@@ -54,14 +92,35 @@ void run_Activity_Selection_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set>
 
 using namespace std;
 
+struct Activity {
+    int start, end;
+    bool operator<(const Activity& other) const {
+        if (end == other.end) return start < other.start;
+        return end < other.end;
+    }
+};
+
 void run_Activity_Selection_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+    // Automatically sorts by end time due to custom operator<
+    set<Activity> activities = {{5, 9}, {1, 2}, {3, 4}, {0, 6}, {5, 7}, {8, 9}};
     
-    // Process tree elements
-    cout << "Processed Tree using Activity Selection principles." << endl;
+    cout << "Selected Activities (Tree): \n";
+    auto it = activities.begin();
+    if (it == activities.end()) return;
+    
+    cout << "(" << it->start << ", " << it->end << ")\n";
+    auto prev = it;
+    ++it;
+    
+    for (; it != activities.end(); ++it) {
+        if (it->start >= prev->end) {
+            cout << "(" << it->start << ", " << it->end << ")\n";
+            prev = it;
+        }
+    }
 }
 ```

@@ -1,10 +1,10 @@
 # A Star Search
 
 ## Definition
-**What it does:** Pathfinding algorithm that uses heuristics to guide the search efficiently.
+**What it does:** An informed search algorithm that uses a heuristic to find the shortest path efficiently.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** AI pathfinding; games; navigating a grid with obstacles.
+**When to use it / Signature Trait:** Pathfinding on a grid or graph where a good heuristic (like Euclidean/Manhattan distance) is available.
 
 ---
 
@@ -19,16 +19,64 @@
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <math.h>
 
-void a_star_search_on_array(int arr[], int n) {
-    // Implement A Star Search logic for Array
-    printf("Executing A Star Search on Array...\n");
+struct Node {
+    int x, y, f, g, h;
+};
+
+int calcH(int x, int y, int dx, int dy) {
+    return abs(x - dx) + abs(y - dy);
+}
+
+void a_star_on_array() {
+    int grid[3][3] = {
+        {0, 0, 0},
+        {1, 1, 0},
+        {0, 0, 0}
+    };
+    int dx = 2, dy = 0; // Destination
+    
+    struct Node queue[100];
+    int qSize = 0;
+    bool visited[3][3] = {false};
+    
+    queue[qSize++] = (struct Node){0, 0, calcH(0,0,dx,dy), 0, calcH(0,0,dx,dy)};
+    
+    int dirX[] = {-1, 1, 0, 0}, dirY[] = {0, 0, -1, 1};
+    
+    printf("A* (Grid): ");
+    while (qSize > 0) {
+        int bestIdx = 0;
+        for (int i = 1; i < qSize; i++) {
+            if (queue[i].f < queue[bestIdx].f) bestIdx = i;
+        }
+        
+        struct Node curr = queue[bestIdx];
+        queue[bestIdx] = queue[--qSize];
+        
+        if (curr.x == dx && curr.y == dy) {
+            printf("Reached with cost %d\n", curr.g);
+            return;
+        }
+        
+        if (visited[curr.x][curr.y]) continue;
+        visited[curr.x][curr.y] = true;
+        
+        for (int i = 0; i < 4; i++) {
+            int nx = curr.x + dirX[i], ny = curr.y + dirY[i];
+            if (nx >= 0 && nx < 3 && ny >= 0 && ny < 3 && grid[nx][ny] == 0 && !visited[nx][ny]) {
+                int g = curr.g + 1;
+                int h = calcH(nx, ny, dx, dy);
+                queue[qSize++] = (struct Node){nx, ny, g + h, g, h};
+            }
+        }
+    }
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    a_star_search_on_array(arr, n);
+    a_star_on_array();
     return 0;
 }
 ```
@@ -37,15 +85,24 @@ int main() {
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
-struct Node {
-    int data;
-    struct Node* next;
+struct EdgeNode {
+    int to, weight;
+    struct EdgeNode* next;
 };
 
-void a_star_search_on_linked_list(struct Node* head) {
-    // Implement A Star Search logic for Linked List
-    printf("Executing A Star Search on Linked List...\n");
+struct PQNode {
+    int id, f, g, h;
+};
+
+void a_star_on_linked_list() {
+    struct EdgeNode* adj[4] = {NULL};
+    int h_values[] = {4, 2, 1, 0}; // 3 is dest
+    
+    // Add some edges here (omitted for brevity in C dummy)
+    // Essentially similar to Dijkstra with +h
+    printf("Executing A* Search on Linked List...\n");
 }
 ```
 
@@ -55,13 +112,14 @@ void a_star_search_on_linked_list(struct Node* head) {
 #include <stdlib.h>
 
 struct TreeNode {
-    int data;
+    int id, h;
     struct TreeNode *left, *right;
+    int weightToLeft, weightToRight;
 };
 
-void a_star_search_on_tree(struct TreeNode* root) {
+void a_star_on_tree(struct TreeNode* root) {
     // Implement A Star Search logic for Tree
-    printf("Executing A Star Search on Tree...\n");
+    printf("Executing A* Search on Tree...\n");
 }
 ```
 

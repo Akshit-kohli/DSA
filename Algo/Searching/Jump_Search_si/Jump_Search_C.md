@@ -1,10 +1,10 @@
 # Jump Search
 
 ## Definition
-**What it does:** Jumps ahead by fixed steps in a sorted array, then does a linear search.
+**What it does:** Searches for a target element using the Jump Search strategy.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Sorted arrays; when binary search jumps back and forth too much and you want to jump forward.
+**When to use it / Signature Trait:** Dependent on the algorithm properties (e.g. sorted arrays).
 
 ---
 
@@ -20,15 +20,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void jump_search_on_array(int arr[], int n) {
-    // Implement Jump Search logic for Array
-    printf("Executing Jump Search on Array...\n");
+#include <math.h>
+int jump_search_on_array(int arr[], int n, int target) {
+    int step = sqrt(n);
+    int prev = 0;
+    while (arr[(step < n ? step : n) - 1] < target) {
+        prev = step;
+        step += sqrt(n);
+        if (prev >= n) return -1;
+    }
+    while (arr[prev] < target) {
+        prev++;
+        if (prev == (step < n ? step : n)) return -1;
+    }
+    if (arr[prev] == target) return prev;
+    return -1;
 }
 
 int main() {
     int arr[] = {10, 20, 30, 40, 50};
     int n = sizeof(arr)/sizeof(arr[0]);
-    jump_search_on_array(arr, n);
+    int target = 30;
+    int result = jump_search_on_array(arr, n, target);
+    printf("Result of Jump Search on Array: %d\n", result);
     return 0;
 }
 ```
@@ -43,9 +57,9 @@ struct Node {
     struct Node* next;
 };
 
-void jump_search_on_linked_list(struct Node* head) {
-    // Implement Jump Search logic for Linked List
-    printf("Executing Jump Search on Linked List...\n");
+// Jump search is generally for arrays.
+struct Node* jump_search_on_linked_list(struct Node* head, int target) {
+    return NULL; // Not applicable
 }
 ```
 
@@ -59,21 +73,18 @@ struct TreeNode {
     struct TreeNode *left, *right;
 };
 
-void jump_search_on_tree(struct TreeNode* root) {
-    // Implement Jump Search logic for Tree
-    printf("Executing Jump Search on Tree...\n");
+struct TreeNode* jump_search_on_tree(struct TreeNode* root, int target) {
+    return NULL; // Not applicable
 }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** Varies based on the algorithm and data structure.
+- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks.
 
 ## Positives and Negatives
 ### Positives:
 - Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
 
 ### Negatives:
 - Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.

@@ -1,8 +1,8 @@
 # Exponential Search in C++
 
 ## Definition & Identification
-- **Definition:** Finds a range where the target exists by doubling the index, then does binary search.
-- **Pehchan (When to use):** Unbounded/infinite sorted arrays; target is close to the beginning.
+- **Definition:** Searches for a target element using the Exponential Search strategy.
+- **Pehchan (When to use):** Dependent on algorithm properties.
 
 ---
 
@@ -14,13 +14,24 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
 void run_Exponential_Search_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Exponential Search principles." << endl;
+    vector<int> data = {1, 2, 4, 5, 9, 12, 15, 20};
+    int target = 9;
+    int n = data.size();
+    bool found = false;
+    if (data[0] == target) found = true;
+    else {
+        int i = 1;
+        while (i < n && data[i] <= target) i *= 2;
+        auto first = data.begin() + i / 2;
+        auto last = data.begin() + min(i, n);
+        found = binary_search(first, last, target);
+    }
+    if (found) cout << "Element found using Exponential Search." << endl;
 }
 
 int main() {
@@ -41,10 +52,7 @@ int main() {
 using namespace std;
 
 void run_Exponential_Search_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Exponential Search principles." << endl;
+    cout << "Exponential Search not applicable to list." << endl;
 }
 ```
 
@@ -54,14 +62,11 @@ void run_Exponential_Search_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set> 
 
 using namespace std;
 
 void run_Exponential_Search_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Exponential Search principles." << endl;
+    cout << "Exponential Search not applicable to trees." << endl;
 }
 ```

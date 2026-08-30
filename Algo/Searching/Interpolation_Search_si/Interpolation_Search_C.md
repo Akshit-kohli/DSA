@@ -1,10 +1,10 @@
 # Interpolation Search
 
 ## Definition
-**What it does:** Estimates the position of the target based on its value compared to the endpoints.
+**What it does:** Searches for a target element using the Interpolation Search strategy.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Uniformly distributed sorted arrays; like looking up a word in a dictionary.
+**When to use it / Signature Trait:** Dependent on the algorithm properties (e.g. sorted arrays).
 
 ---
 
@@ -20,15 +20,27 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void interpolation_search_on_array(int arr[], int n) {
-    // Implement Interpolation Search logic for Array
-    printf("Executing Interpolation Search on Array...\n");
+int interpolation_search_on_array(int arr[], int n, int target) {
+    int lo = 0, hi = n - 1;
+    while (lo <= hi && target >= arr[lo] && target <= arr[hi]) {
+        if (lo == hi) {
+            if (arr[lo] == target) return lo;
+            return -1;
+        }
+        int pos = lo + (((double)(hi - lo) / (arr[hi] - arr[lo])) * (target - arr[lo]));
+        if (arr[pos] == target) return pos;
+        if (arr[pos] < target) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    return -1;
 }
 
 int main() {
     int arr[] = {10, 20, 30, 40, 50};
     int n = sizeof(arr)/sizeof(arr[0]);
-    interpolation_search_on_array(arr, n);
+    int target = 30;
+    int result = interpolation_search_on_array(arr, n, target);
+    printf("Result of Interpolation Search on Array: %d\n", result);
     return 0;
 }
 ```
@@ -43,10 +55,7 @@ struct Node {
     struct Node* next;
 };
 
-void interpolation_search_on_linked_list(struct Node* head) {
-    // Implement Interpolation Search logic for Linked List
-    printf("Executing Interpolation Search on Linked List...\n");
-}
+struct Node* interpolation_search_on_linked_list(struct Node* head, int target) { return NULL; }
 ```
 
 ### Tree Implementation
@@ -59,21 +68,16 @@ struct TreeNode {
     struct TreeNode *left, *right;
 };
 
-void interpolation_search_on_tree(struct TreeNode* root) {
-    // Implement Interpolation Search logic for Tree
-    printf("Executing Interpolation Search on Tree...\n");
-}
+struct TreeNode* interpolation_search_on_tree(struct TreeNode* root, int target) { return NULL; }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** Varies based on the algorithm and data structure.
+- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks.
 
 ## Positives and Negatives
 ### Positives:
 - Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
 
 ### Negatives:
 - Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.

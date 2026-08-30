@@ -9,9 +9,7 @@
 ---
 
 ## Information
-`Convex Hull` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Convex Hull` could be adapted for Arrays, Linked Lists, and Trees.
+`Convex Hull` is a classic algorithm in computer science. Here is the implementation using the Monotone Chain algorithm.
 
 ## C Implementation
 
@@ -20,60 +18,64 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void convex_hull_on_array(int arr[], int n) {
-    // Implement Convex Hull logic for Array
-    printf("Executing Convex Hull on Array...\n");
+typedef struct {
+    long long x, y;
+} Point;
+
+int compare_points(const void* a, const void* b) {
+    Point* p1 = (Point*)a;
+    Point* p2 = (Point*)b;
+    if (p1->x != p2->x)
+        return (p1->x < p2->x) ? -1 : 1;
+    return (p1->y < p2->y) ? -1 : (p1->y > p2->y);
+}
+
+long long cross_product(Point O, Point A, Point B) {
+    return (A.x - O.x) * (B.y - O.y) - (A.y - O.y) * (B.x - O.x);
+}
+
+// Returns the number of points in the convex hull
+// The hull is stored in the array H
+int convex_hull(Point P[], int n, Point H[]) {
+    if (n <= 2) {
+        for (int i = 0; i < n; i++) H[i] = P[i];
+        return n;
+    }
+    
+    qsort(P, n, sizeof(Point), compare_points);
+    
+    int k = 0;
+    // Lower hull
+    for (int i = 0; i < n; ++i) {
+        while (k >= 2 && cross_product(H[k - 2], H[k - 1], P[i]) <= 0) k--;
+        H[k++] = P[i];
+    }
+    // Upper hull
+    for (int i = n - 2, t = k + 1; i >= 0; i--) {
+        while (k >= t && cross_product(H[k - 2], H[k - 1], P[i]) <= 0) k--;
+        H[k++] = P[i];
+    }
+    
+    return k - 1;
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    convex_hull_on_array(arr, n);
+    Point points[] = {{0, 3}, {1, 1}, {2, 2}, {4, 4}, {0, 0}, {1, 2}, {3, 1}, {3, 3}};
+    int n = sizeof(points) / sizeof(points[0]);
+    Point* hull = (Point*)malloc(2 * n * sizeof(Point));
+    
+    int hull_size = convex_hull(points, n, hull);
+    
+    printf("Convex Hull Points:\n");
+    for (int i = 0; i < hull_size; i++) {
+        printf("(%lld, %lld)\n", hull[i].x, hull[i].y);
+    }
+    
+    free(hull);
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void convex_hull_on_linked_list(struct Node* head) {
-    // Implement Convex Hull logic for Linked List
-    printf("Executing Convex Hull on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void convex_hull_on_tree(struct TreeNode* root) {
-    // Implement Convex Hull logic for Tree
-    printf("Executing Convex Hull on Tree...\n");
-}
-```
-
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
-
-## Positives and Negatives
-### Positives:
-- Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
-
-### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- **Time Complexity:** O(N log N) for sorting the points, then O(N) to build the hull. Total: O(N log N).
+- **Space Complexity:** O(N) auxiliary space to store the hull points.

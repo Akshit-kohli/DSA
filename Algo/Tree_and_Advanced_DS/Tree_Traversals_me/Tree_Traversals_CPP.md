@@ -1,67 +1,73 @@
 # Tree Traversals in C++
 
 ## Definition & Identification
-- **Definition:** Inorder, Preorder, and Postorder traversal of trees.
-- **Pehchan (When to use):** Reading tree data; flattening trees; evaluating expression trees.
+- **Definition:** Visiting every node in a tree systematically.
+- **Pehchan (When to use):** Outputting elements in sorted order (inorder BST), serialization, level processing.
 
 ---
 
-## Array Implementation
+## Implementation
 
-**Question:** How would you implement or utilize `Tree Traversals` on an Array using C++ and its STL?
 **Answer:**
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
+#include <queue>
 
 using namespace std;
 
-void run_Tree_Traversals_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Tree Traversals principles." << endl;
+struct TreeNode {
+    int val;
+    TreeNode *left;
+    TreeNode *right;
+    TreeNode(int x) : val(x), left(NULL), right(NULL) {}
+};
+
+void inorder(TreeNode* root) {
+    if (!root) return;
+    inorder(root->left);
+    cout << root->val << " ";
+    inorder(root->right);
+}
+
+void preorder(TreeNode* root) {
+    if (!root) return;
+    cout << root->val << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void postorder(TreeNode* root) {
+    if (!root) return;
+    postorder(root->left);
+    postorder(root->right);
+    cout << root->val << " ";
+}
+
+void levelOrder(TreeNode* root) {
+    if (!root) return;
+    queue<TreeNode*> q;
+    q.push(root);
+    while (!q.empty()) {
+        TreeNode* curr = q.front();
+        q.pop();
+        cout << curr->val << " ";
+        if (curr->left) q.push(curr->left);
+        if (curr->right) q.push(curr->right);
+    }
 }
 
 int main() {
-    run_Tree_Traversals_Array();
+    TreeNode* root = new TreeNode(1);
+    root->left = new TreeNode(2);
+    root->right = new TreeNode(3);
+    root->left->left = new TreeNode(4);
+    root->left->right = new TreeNode(5);
+
+    cout << "Inorder: "; inorder(root); cout << endl;
+    cout << "Preorder: "; preorder(root); cout << endl;
+    cout << "Postorder: "; postorder(root); cout << endl;
+    cout << "Level Order: "; levelOrder(root); cout << endl;
     return 0;
-}
-```
-
-## Linked List Implementation
-
-**Question:** How can `Tree Traversals` be adapted for a Linked List data structure in C++?
-**Answer:**
-```cpp
-#include <iostream>
-#include <list>
-#include <algorithm>
-
-using namespace std;
-
-void run_Tree_Traversals_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Tree Traversals principles." << endl;
-}
-```
-
-## Tree Implementation
-
-**Question:** Demonstrate `Tree Traversals` operating on a Tree structure using C++.
-**Answer:**
-```cpp
-#include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
-
-using namespace std;
-
-void run_Tree_Traversals_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Tree Traversals principles." << endl;
 }
 ```

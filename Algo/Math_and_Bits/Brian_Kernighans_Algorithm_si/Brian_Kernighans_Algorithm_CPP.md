@@ -13,14 +13,22 @@
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
+#include <bit>
 
 using namespace std;
 
 void run_Brian_Kernighans_Algorithm_Array() {
     vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Brian Kernighans Algorithm principles." << endl;
+    cout << "Set bits for each element in the Array:\n";
+    for (int num : data) {
+        // C++ manual Brian Kernighan:
+        int count = 0, n = num;
+        while (n) {
+            n &= (n - 1);
+            count++;
+        }
+        cout << num << ": " << count << " bits\n";
+    }
 }
 
 int main() {
@@ -36,15 +44,21 @@ int main() {
 ```cpp
 #include <iostream>
 #include <list>
-#include <algorithm>
 
 using namespace std;
 
 void run_Brian_Kernighans_Algorithm_LinkedList() {
     list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Brian Kernighans Algorithm principles." << endl;
+    cout << "Set bits for each element in the Linked List:\n";
+    for (int num : dataList) {
+        int count = 0;
+        int n = num;
+        while (n) {
+            n &= (n - 1);
+            count++;
+        }
+        cout << num << ": " << count << " bits\n";
+    }
 }
 ```
 
@@ -54,14 +68,21 @@ void run_Brian_Kernighans_Algorithm_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set>
 
 using namespace std;
 
 void run_Brian_Kernighans_Algorithm_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Brian Kernighans Algorithm principles." << endl;
+    set<int> dataTree = {4, 2, 9, 1, 5};
+    cout << "Set bits for each element in the Tree:\n";
+    for (int num : dataTree) {
+        int count = 0;
+        int n = num;
+        while (n) {
+            n &= (n - 1);
+            count++;
+        }
+        cout << num << ": " << count << " bits\n";
+    }
 }
 ```

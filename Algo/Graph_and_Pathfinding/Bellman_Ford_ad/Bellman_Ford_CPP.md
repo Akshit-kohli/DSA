@@ -13,14 +13,34 @@
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
 void run_Bellman_Ford_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Bellman Ford principles." << endl;
+    int V = 4;
+    vector<vector<int>> adj = {
+        {0, 4, 0, 5},
+        {0, 0, 0, 0},
+        {0, -10, 0, 0},
+        {0, 0, 3, 0}
+    };
+    
+    vector<int> dist(V, 1e9);
+    dist[0] = 0;
+    
+    for (int i = 0; i < V - 1; i++) {
+        for (int u = 0; u < V; u++) {
+            for (int v = 0; v < V; v++) {
+                if (adj[u][v] != 0 && dist[u] != 1e9 && dist[u] + adj[u][v] < dist[v]) {
+                    dist[v] = dist[u] + adj[u][v];
+                }
+            }
+        }
+    }
+    
+    cout << "Bellman Ford (Adjacency Matrix) Distances: ";
+    for (int i = 0; i < V; i++) cout << dist[i] << " ";
+    cout << endl;
 }
 
 int main() {
@@ -35,16 +55,39 @@ int main() {
 **Answer:**
 ```cpp
 #include <iostream>
+#include <vector>
 #include <list>
-#include <algorithm>
 
 using namespace std;
 
+struct Edge {
+    int to, weight;
+};
+
 void run_Bellman_Ford_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
+    int V = 4;
+    vector<list<Edge>> adj(V);
+    adj[0].push_back({1, 4});
+    adj[0].push_back({3, 5});
+    adj[3].push_back({2, 3});
+    adj[2].push_back({1, -10});
     
-    // Process linked list
-    cout << "Processed Linked List using Bellman Ford principles." << endl;
+    vector<int> dist(V, 1e9);
+    dist[0] = 0;
+    
+    for (int i = 0; i < V - 1; i++) {
+        for (int u = 0; u < V; u++) {
+            for (auto& edge : adj[u]) {
+                if (dist[u] != 1e9 && dist[u] + edge.weight < dist[edge.to]) {
+                    dist[edge.to] = dist[u] + edge.weight;
+                }
+            }
+        }
+    }
+    
+    cout << "Bellman Ford (Adjacency List) Distances: ";
+    for (int i = 0; i < V; i++) cout << dist[i] << " ";
+    cout << endl;
 }
 ```
 
@@ -54,14 +97,50 @@ void run_Bellman_Ford_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <vector>
 
 using namespace std;
 
+struct TreeNode {
+    int id;
+    vector<pair<TreeNode*, int>> children;
+    TreeNode(int i) : id(i) {}
+};
+
+void getEdges(TreeNode* node, vector<pair<int, pair<int, int>>>& edges) {
+    if (!node) return;
+    for (auto& child : node->children) {
+        edges.push_back({node->id, {child.first->id, child.second}});
+        getEdges(child.first, edges);
+    }
+}
+
 void run_Bellman_Ford_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+    TreeNode* root = new TreeNode(0);
+    TreeNode* child1 = new TreeNode(1);
+    TreeNode* child2 = new TreeNode(2);
+    root->children.push_back({child1, 10});
+    root->children.push_back({child2, 5});
+    child2->children.push_back({new TreeNode(3), -2});
     
-    // Process tree elements
-    cout << "Processed Tree using Bellman Ford principles." << endl;
+    vector<pair<int, pair<int, int>>> edges;
+    getEdges(root, edges);
+    
+    int V = 4;
+    vector<int> dist(V, 1e9);
+    dist[0] = 0; 
+    
+    for (int i = 0; i < V - 1; i++) {
+        for (auto& e : edges) {
+            int u = e.first, v = e.second.first, w = e.second.second;
+            if (dist[u] != 1e9 && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+            }
+        }
+    }
+    
+    cout << "Bellman Ford (Tree) Distances: ";
+    for (int i = 0; i < V; i++) cout << dist[i] << " ";
+    cout << endl;
 }
 ```

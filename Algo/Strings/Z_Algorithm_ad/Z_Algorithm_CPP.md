@@ -1,67 +1,89 @@
-# Z Algorithm in C++
+# Z-Algorithm in C++
 
 ## Definition & Identification
-- **Definition:** Finds all occurrences of a pattern in a text in linear time using a Z-array.
-- **Pehchan (When to use):** Linear time pattern matching; an alternative to KMP.
+- **Definition:** A linear time string matching algorithm that builds a Z-array where Z[i] stores the length of the longest substring starting from `text[i]` which is also a prefix of `text`.
+- **Pehchan (When to use):** O(N) string matching; when you want a simpler array-based preprocessing (Z-array) compared to KMP's LPS array.
 
 ---
 
-## Array Implementation
+## String Implementation
 
-**Question:** How would you implement or utilize `Z Algorithm` on an Array using C++ and its STL?
+**Question:** How would you implement the `Z-Algorithm` on a String in C++?
 **Answer:**
 ```cpp
 #include <iostream>
+#include <string>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
-void run_Z_Algorithm_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Z Algorithm principles." << endl;
+// Fills Z array for given string str[]
+void getZarr(string str, vector<int>& Z) {
+    int n = str.length();
+    int L = 0, R = 0;
+    
+    for (int i = 1; i < n; i++) {
+        if (i > R) {
+            L = R = i;
+            while (R < n && str[R - L] == str[R])
+                R++;
+            Z[i] = R - L;
+            R--;
+        } else {
+            int k = i - L;
+            if (Z[k] < R - i + 1)
+                Z[i] = Z[k];
+            else {
+                L = i;
+                while (R < n && str[R - L] == str[R])
+                    R++;
+                Z[i] = R - L;
+                R--;
+            }
+        }
+    }
+}
+
+// Z algorithm search
+void ZSearch(const string& text, const string& pattern) {
+    if (pattern.empty()) return;
+    
+    // Create concatenated string "P$T"
+    string concat = pattern + "$" + text;
+    int l = concat.length();
+
+    vector<int> Z(l, 0);
+    getZarr(concat, Z);
+
+    // Loop through Z array for matching condition
+    for (int i = 0; i < l; ++i) {
+        if (Z[i] == pattern.length())
+            // index in text is i - pattern.length() - 1
+            cout << "Pattern found at index " << i - pattern.length() - 1 << endl;
+    }
 }
 
 int main() {
-    run_Z_Algorithm_Array();
+    string text = "GEEKS FOR GEEKS";
+    string pattern = "GEEK";
+    ZSearch(text, pattern);
     return 0;
 }
 ```
 
-## Linked List Implementation
-
-**Question:** How can `Z Algorithm` be adapted for a Linked List data structure in C++?
-**Answer:**
+## STL Alternative
+If the linear time complexity constraint of Z-algorithm is not strictly required for an interview question (e.g. specifically asking to implement Z-array), you should use the STL built-in `std::string::find`.
 ```cpp
 #include <iostream>
-#include <list>
-#include <algorithm>
+#include <string>
 
 using namespace std;
 
-void run_Z_Algorithm_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Z Algorithm principles." << endl;
-}
-```
-
-## Tree Implementation
-
-**Question:** Demonstrate `Z Algorithm` operating on a Tree structure using C++.
-**Answer:**
-```cpp
-#include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
-
-using namespace std;
-
-void run_Z_Algorithm_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Z Algorithm principles." << endl;
+void stlSearch(const string& text, const string& pattern) {
+    size_t pos = text.find(pattern);
+    while (pos != string::npos) {
+        cout << "Pattern found at index " << pos << endl;
+        pos = text.find(pattern, pos + 1);
+    }
 }
 ```

@@ -13,14 +13,20 @@
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
+#include <numeric>
 
 using namespace std;
 
 void run_Euclidean_Algorithm_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Euclidean Algorithm principles." << endl;
+    vector<int> data = {24, 36, 48, 60};
+    if (data.empty()) return;
+    
+    // Leveraging C++ standard library inbuilt function std::gcd
+    int array_gcd = data[0];
+    for (size_t i = 1; i < data.size(); ++i) {
+        array_gcd = std::gcd(array_gcd, data[i]);
+    }
+    cout << "GCD of Array elements is: " << array_gcd << endl;
 }
 
 int main() {
@@ -36,15 +42,19 @@ int main() {
 ```cpp
 #include <iostream>
 #include <list>
-#include <algorithm>
+#include <numeric>
 
 using namespace std;
 
 void run_Euclidean_Algorithm_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
+    list<int> dataList = {24, 36, 48, 60};
+    if (dataList.empty()) return;
     
-    // Process linked list
-    cout << "Processed Linked List using Euclidean Algorithm principles." << endl;
+    int list_gcd = dataList.front();
+    for (int num : dataList) {
+        list_gcd = std::gcd(list_gcd, num);
+    }
+    cout << "GCD of Linked List elements is: " << list_gcd << endl;
 }
 ```
 
@@ -54,14 +64,19 @@ void run_Euclidean_Algorithm_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set>
+#include <numeric>
 
 using namespace std;
 
 void run_Euclidean_Algorithm_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+    set<int> dataTree = {24, 36, 48, 60}; 
+    if (dataTree.empty()) return;
     
-    // Process tree elements
-    cout << "Processed Tree using Euclidean Algorithm principles." << endl;
+    int tree_gcd = *dataTree.begin();
+    for (int num : dataTree) {
+        tree_gcd = std::gcd(tree_gcd, num);
+    }
+    cout << "GCD of Tree elements is: " << tree_gcd << endl;
 }
 ```

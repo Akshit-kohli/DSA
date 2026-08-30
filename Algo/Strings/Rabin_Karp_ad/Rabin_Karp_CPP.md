@@ -1,67 +1,76 @@
-# Rabin Karp in C++
+# Rabin-Karp Algorithm in C++
 
 ## Definition & Identification
-- **Definition:** String matching algorithm that uses hashing to find substrings.
-- **Pehchan (When to use):** Finding multiple patterns simultaneously; rolling hash.
+- **Definition:** A string matching algorithm that uses hashing to find any one of a set of pattern strings in a text. It computes a rolling hash to check matches in O(1) time after O(M) preprocessing.
+- **Pehchan (When to use):** Finding multiple patterns; when average case O(N+M) is acceptable.
 
 ---
 
-## Array Implementation
+## String Implementation
 
-**Question:** How would you implement or utilize `Rabin Karp` on an Array using C++ and its STL?
+**Question:** How would you implement the `Rabin-Karp Algorithm` on a String in C++?
 **Answer:**
 ```cpp
 #include <iostream>
+#include <string>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
-void run_Rabin_Karp_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Rabin Karp principles." << endl;
+#define d 256 // Number of characters in the input alphabet
+
+void rabinKarpSearch(const string& text, const string& pattern, int q) {
+    int m = pattern.length();
+    int n = text.length();
+    int i, j;
+    int p = 0; // hash value for pattern
+    int t = 0; // hash value for text
+    int h = 1;
+
+    if (m == 0 || n < m) return;
+
+    // The value of h would be "pow(d, m-1)%q"
+    for (i = 0; i < m - 1; i++)
+        h = (h * d) % q;
+
+    // Calculate the hash value of pattern and first window of text
+    for (i = 0; i < m; i++) {
+        p = (d * p + pattern[i]) % q;
+        t = (d * t + text[i]) % q;
+    }
+
+    // Slide the pattern over text one by one
+    for (i = 0; i <= n - m; i++) {
+        // Check the hash values of current window of text and pattern
+        if (p == t) {
+            // Check for characters one by one
+            for (j = 0; j < m; j++) {
+                if (text[i + j] != pattern[j])
+                    break;
+            }
+            if (j == m)
+                cout << "Pattern found at index " << i << endl;
+        }
+
+        // Calculate hash value for next window of text
+        if (i < n - m) {
+            t = (d * (t - text[i] * h) + text[i + m]) % q;
+            // We might get negative value of t, converting it to positive
+            if (t < 0)
+                t = (t + q);
+        }
+    }
 }
 
 int main() {
-    run_Rabin_Karp_Array();
+    string text = "GEEKS FOR GEEKS";
+    string pattern = "GEEK";
+    // A prime number
+    int q = 101;
+    rabinKarpSearch(text, pattern, q);
     return 0;
 }
 ```
 
-## Linked List Implementation
-
-**Question:** How can `Rabin Karp` be adapted for a Linked List data structure in C++?
-**Answer:**
-```cpp
-#include <iostream>
-#include <list>
-#include <algorithm>
-
-using namespace std;
-
-void run_Rabin_Karp_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Rabin Karp principles." << endl;
-}
-```
-
-## Tree Implementation
-
-**Question:** Demonstrate `Rabin Karp` operating on a Tree structure using C++.
-**Answer:**
-```cpp
-#include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
-
-using namespace std;
-
-void run_Rabin_Karp_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Rabin Karp principles." << endl;
-}
-```
+## STL Alternative
+While `std::string::find` is not Rabin-Karp specifically, it is the built-in equivalent for string matching tasks. If rolling hash is explicitly required, a custom implementation as above is necessary.

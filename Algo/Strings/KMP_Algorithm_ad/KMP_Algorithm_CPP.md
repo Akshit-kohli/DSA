@@ -1,67 +1,97 @@
 # KMP Algorithm in C++
 
 ## Definition & Identification
-- **Definition:** String matching algorithm that avoids re-evaluating characters by using a prefix array (LPS).
+- **Definition:** String matching algorithm that avoids re-evaluating characters by using a prefix array (LPS - Longest Proper Prefix which is also Suffix).
 - **Pehchan (When to use):** O(N) string matching; large texts; finding repeating patterns.
 
 ---
 
-## Array Implementation
+## String Implementation
 
-**Question:** How would you implement or utilize `KMP Algorithm` on an Array using C++ and its STL?
+**Question:** How would you implement the `KMP Algorithm` on a String in C++?
 **Answer:**
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
+#include <string>
 
 using namespace std;
 
-void run_KMP_Algorithm_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using KMP Algorithm principles." << endl;
+// Function to compute LPS array
+vector<int> computeLPS(const string& pattern) {
+    int m = pattern.length();
+    vector<int> lps(m, 0);
+    int len = 0;
+    int i = 1;
+
+    while (i < m) {
+        if (pattern[i] == pattern[len]) {
+            len++;
+            lps[i] = len;
+            i++;
+        } else {
+            if (len != 0) {
+                len = lps[len - 1];
+            } else {
+                lps[i] = 0;
+                i++;
+            }
+        }
+    }
+    return lps;
+}
+
+// KMP Search
+void KMPSearch(const string& text, const string& pattern) {
+    int n = text.length();
+    int m = pattern.length();
+
+    if (m == 0) return;
+
+    vector<int> lps = computeLPS(pattern);
+    int i = 0; // index for text
+    int j = 0; // index for pattern
+
+    while (n - i >= m - j) {
+        if (pattern[j] == text[i]) {
+            j++;
+            i++;
+        }
+
+        if (j == m) {
+            cout << "Pattern found at index " << i - j << endl;
+            j = lps[j - 1];
+        } else if (i < n && pattern[j] != text[i]) {
+            if (j != 0) {
+                j = lps[j - 1];
+            } else {
+                i++;
+            }
+        }
+    }
 }
 
 int main() {
-    run_KMP_Algorithm_Array();
+    string text = "ABABDABACDABABCABAB";
+    string pattern = "ABABCABAB";
+    KMPSearch(text, pattern);
     return 0;
 }
 ```
 
-## Linked List Implementation
-
-**Question:** How can `KMP Algorithm` be adapted for a Linked List data structure in C++?
-**Answer:**
+## STL Alternative
+If you don't need the specific LPS array property and just want to find a substring, you should use the STL built-in `std::string::find` which is highly optimized.
 ```cpp
 #include <iostream>
-#include <list>
-#include <algorithm>
+#include <string>
 
 using namespace std;
 
-void run_KMP_Algorithm_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using KMP Algorithm principles." << endl;
-}
-```
-
-## Tree Implementation
-
-**Question:** Demonstrate `KMP Algorithm` operating on a Tree structure using C++.
-**Answer:**
-```cpp
-#include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
-
-using namespace std;
-
-void run_KMP_Algorithm_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using KMP Algorithm principles." << endl;
+void stlSearch(const string& text, const string& pattern) {
+    size_t pos = text.find(pattern);
+    while (pos != string::npos) {
+        cout << "Pattern found at index " << pos << endl;
+        pos = text.find(pattern, pos + 1);
+    }
 }
 ```

@@ -9,71 +9,196 @@
 ---
 
 ## Information
-`Kosarajus Algorithm` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Kosarajus Algorithm` could be adapted for Arrays, Linked Lists, and Trees.
+`Kosarajus Algorithm` is a classic algorithm in computer science for finding strongly connected components in a directed graph.
 
 ## C Implementation
 
-### Array Implementation
+### Array Implementation (Adjacency Matrix)
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
-void kosarajus_algorithm_on_array(int arr[], int n) {
-    // Implement Kosarajus Algorithm logic for Array
-    printf("Executing Kosarajus Algorithm on Array...\n");
+#define MAX_NODES 100
+
+void dfs1_matrix(int u, int n, int adj[MAX_NODES][MAX_NODES], bool visited[], int stack[], int* top) {
+    visited[u] = true;
+    for (int v = 0; v < n; ++v) {
+        if (adj[u][v] && !visited[v]) {
+            dfs1_matrix(v, n, adj, visited, stack, top);
+        }
+    }
+    stack[++(*top)] = u;
 }
 
-int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    kosarajus_algorithm_on_array(arr, n);
+void dfs2_matrix(int u, int n, int rev_adj[MAX_NODES][MAX_NODES], bool visited[]) {
+    visited[u] = true;
+    printf("%d ", u);
+    for (int v = 0; v < n; ++v) {
+        if (rev_adj[u][v] && !visited[v]) {
+            dfs2_matrix(v, n, rev_adj, visited);
+        }
+    }
+}
+
+void kosaraju_matrix(int n, int adj[MAX_NODES][MAX_NODES]) {
+    bool visited[MAX_NODES] = {false};
+    int stack[MAX_NODES];
+    int top = -1;
+
+    for (int i = 0; i < n; ++i) {
+        if (!visited[i]) {
+            dfs1_matrix(i, n, adj, visited, stack, &top);
+        }
+    }
+
+    int rev_adj[MAX_NODES][MAX_NODES] = {0};
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < n; ++j) {
+            rev_adj[j][i] = adj[i][j];
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        visited[i] = false;
+    }
+
+    printf("Strongly Connected Components (Matrix):\n");
+    while (top >= 0) {
+        int u = stack[top--];
+        if (!visited[u]) {
+            dfs2_matrix(u, n, rev_adj, visited);
+            printf("\n");
+        }
+    }
+}
+
+int main_matrix() {
+    int n = 5;
+    int adj[MAX_NODES][MAX_NODES] = {0};
+    adj[0][1] = 1;
+    adj[1][2] = 1;
+    adj[2][0] = 1;
+    adj[2][3] = 1;
+    adj[3][4] = 1;
+    adj[4][3] = 1;
+
+    kosaraju_matrix(n, adj);
     return 0;
 }
 ```
 
-### Linked List Implementation
+### Linked List Implementation (Adjacency List)
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+
+#define MAX_NODES 100
 
 struct Node {
-    int data;
+    int vertex;
     struct Node* next;
 };
 
-void kosarajus_algorithm_on_linked_list(struct Node* head) {
-    // Implement Kosarajus Algorithm logic for Linked List
-    printf("Executing Kosarajus Algorithm on Linked List...\n");
+struct Node* create_node(int v) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->vertex = v;
+    newNode->next = NULL;
+    return newNode;
 }
-```
 
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
+void add_edge(struct Node* adj[], int u, int v) {
+    struct Node* newNode = create_node(v);
+    newNode->next = adj[u];
+    adj[u] = newNode;
+}
 
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
+void dfs1_list(int u, struct Node* adj[], bool visited[], int stack[], int* top) {
+    visited[u] = true;
+    struct Node* temp = adj[u];
+    while (temp != NULL) {
+        int v = temp->vertex;
+        if (!visited[v]) {
+            dfs1_list(v, adj, visited, stack, top);
+        }
+        temp = temp->next;
+    }
+    stack[++(*top)] = u;
+}
 
-void kosarajus_algorithm_on_tree(struct TreeNode* root) {
-    // Implement Kosarajus Algorithm logic for Tree
-    printf("Executing Kosarajus Algorithm on Tree...\n");
+void dfs2_list(int u, struct Node* rev_adj[], bool visited[]) {
+    visited[u] = true;
+    printf("%d ", u);
+    struct Node* temp = rev_adj[u];
+    while (temp != NULL) {
+        int v = temp->vertex;
+        if (!visited[v]) {
+            dfs2_list(v, rev_adj, visited);
+        }
+        temp = temp->next;
+    }
+}
+
+void kosaraju_list(int n, struct Node* adj[]) {
+    bool visited[MAX_NODES] = {false};
+    int stack[MAX_NODES];
+    int top = -1;
+
+    for (int i = 0; i < n; ++i) {
+        if (!visited[i]) {
+            dfs1_list(i, adj, visited, stack, &top);
+        }
+    }
+
+    struct Node* rev_adj[MAX_NODES] = {NULL};
+    for (int u = 0; u < n; ++u) {
+        struct Node* temp = adj[u];
+        while (temp != NULL) {
+            add_edge(rev_adj, temp->vertex, u);
+            temp = temp->next;
+        }
+    }
+
+    for (int i = 0; i < n; ++i) {
+        visited[i] = false;
+    }
+
+    printf("Strongly Connected Components (List):\n");
+    while (top >= 0) {
+        int u = stack[top--];
+        if (!visited[u]) {
+            dfs2_list(u, rev_adj, visited);
+            printf("\n");
+        }
+    }
+}
+
+int main() {
+    int n = 5;
+    struct Node* adj[MAX_NODES] = {NULL};
+    
+    add_edge(adj, 0, 1);
+    add_edge(adj, 1, 2);
+    add_edge(adj, 2, 0);
+    add_edge(adj, 2, 3);
+    add_edge(adj, 3, 4);
+    add_edge(adj, 4, 3);
+
+    kosaraju_list(n, adj);
+    return 0;
 }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O(V+E)
+- **Space Complexity:** O(V) for visited arrays, call stacks, and explicit graph transpositions.
 
 ## Positives and Negatives
 ### Positives:
 - Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
+- Linear time complexity relative to the number of vertices and edges.
 
 ### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- Requires two passes of DFS.
+- Needs extra space or time to transpose the graph.

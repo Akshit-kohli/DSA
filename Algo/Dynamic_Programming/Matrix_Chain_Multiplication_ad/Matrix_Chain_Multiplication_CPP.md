@@ -1,67 +1,40 @@
 # Matrix Chain Multiplication in C++
 
 ## Definition & Identification
-- **Definition:** Determines the most efficient way to multiply a given sequence of matrices.
-- **Pehchan (When to use):** Optimization problems; DP over intervals/ranges.
+- **Definition:** Standard Dynamic Programming algorithm for Matrix Chain Multiplication.
+- **Pehchan (When to use):** Classic DP.
 
 ---
 
 ## Array Implementation
 
-**Question:** How would you implement or utilize `Matrix Chain Multiplication` on an Array using C++ and its STL?
+**Question:** How would you implement Matrix Chain Multiplication using C++ and its STL?
 **Answer:**
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
-
+#include <climits>
 using namespace std;
 
-void run_Matrix_Chain_Multiplication_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Matrix Chain Multiplication principles." << endl;
+int matrixChainOrder(vector<int>& p) {
+    int n = p.size();
+    vector<vector<int>> dp(n, vector<int>(n, 0));
+    for (int L = 2; L < n; L++) {
+        for (int i = 1; i < n - L + 1; i++) {
+            int j = i + L - 1;
+            dp[i][j] = INT_MAX;
+            for (int k = i; k <= j - 1; k++) {
+                int q = dp[i][k] + dp[k + 1][j] + p[i - 1] * p[k] * p[j];
+                if (q < dp[i][j]) dp[i][j] = q;
+            }
+        }
+    }
+    return dp[1][n - 1];
 }
 
 int main() {
-    run_Matrix_Chain_Multiplication_Array();
+    vector<int> arr = {1, 2, 3, 4};
+    cout << "Min multiplications: " << matrixChainOrder(arr) << endl;
     return 0;
-}
-```
-
-## Linked List Implementation
-
-**Question:** How can `Matrix Chain Multiplication` be adapted for a Linked List data structure in C++?
-**Answer:**
-```cpp
-#include <iostream>
-#include <list>
-#include <algorithm>
-
-using namespace std;
-
-void run_Matrix_Chain_Multiplication_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Matrix Chain Multiplication principles." << endl;
-}
-```
-
-## Tree Implementation
-
-**Question:** Demonstrate `Matrix Chain Multiplication` operating on a Tree structure using C++.
-**Answer:**
-```cpp
-#include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
-
-using namespace std;
-
-void run_Matrix_Chain_Multiplication_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Matrix Chain Multiplication principles." << endl;
 }
 ```

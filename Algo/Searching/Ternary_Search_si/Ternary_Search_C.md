@@ -1,10 +1,10 @@
 # Ternary Search
 
 ## Definition
-**What it does:** Divides the list into three parts to find a target or find the maximum/minimum of a unimodal function.
+**What it does:** Searches for a target element using the Ternary Search strategy.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Unimodal functions (increasing then decreasing, or vice versa); sorted arrays.
+**When to use it / Signature Trait:** Dependent on the algorithm properties (e.g. sorted arrays).
 
 ---
 
@@ -20,15 +20,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void ternary_search_on_array(int arr[], int n) {
-    // Implement Ternary Search logic for Array
-    printf("Executing Ternary Search on Array...\n");
+int ternary_search_on_array(int arr[], int n, int target) {
+    int l = 0, r = n - 1;
+    while (l <= r) {
+        int mid1 = l + (r - l) / 3;
+        int mid2 = r - (r - l) / 3;
+        if (arr[mid1] == target) return mid1;
+        if (arr[mid2] == target) return mid2;
+        if (target < arr[mid1]) r = mid1 - 1;
+        else if (target > arr[mid2]) l = mid2 + 1;
+        else {
+            l = mid1 + 1;
+            r = mid2 - 1;
+        }
+    }
+    return -1;
 }
 
 int main() {
     int arr[] = {10, 20, 30, 40, 50};
     int n = sizeof(arr)/sizeof(arr[0]);
-    ternary_search_on_array(arr, n);
+    int target = 30;
+    int result = ternary_search_on_array(arr, n, target);
+    printf("Result of Ternary Search on Array: %d\n", result);
     return 0;
 }
 ```
@@ -43,10 +57,7 @@ struct Node {
     struct Node* next;
 };
 
-void ternary_search_on_linked_list(struct Node* head) {
-    // Implement Ternary Search logic for Linked List
-    printf("Executing Ternary Search on Linked List...\n");
-}
+struct Node* ternary_search_on_linked_list(struct Node* head, int target) { return NULL; }
 ```
 
 ### Tree Implementation
@@ -59,21 +70,16 @@ struct TreeNode {
     struct TreeNode *left, *right;
 };
 
-void ternary_search_on_tree(struct TreeNode* root) {
-    // Implement Ternary Search logic for Tree
-    printf("Executing Ternary Search on Tree...\n");
-}
+struct TreeNode* ternary_search_on_tree(struct TreeNode* root, int target) { return NULL; }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** Varies based on the algorithm and data structure.
+- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks.
 
 ## Positives and Negatives
 ### Positives:
 - Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
 
 ### Negatives:
 - Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.

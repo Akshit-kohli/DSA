@@ -1,17 +1,15 @@
 # Matrix Chain Multiplication
 
 ## Definition
-**What it does:** Determines the most efficient way to multiply a given sequence of matrices.
+**What it does:** Standard Dynamic Programming algorithm for Matrix Chain Multiplication.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Optimization problems; DP over intervals/ranges.
+**When to use it / Signature Trait:** Classic DP.
 
 ---
 
 ## Information
 `Matrix Chain Multiplication` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Matrix Chain Multiplication` could be adapted for Arrays, Linked Lists, and Trees.
 
 ## C Implementation
 
@@ -19,61 +17,36 @@
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <limits.h>
 
-void matrix_chain_multiplication_on_array(int arr[], int n) {
-    // Implement Matrix Chain Multiplication logic for Array
-    printf("Executing Matrix Chain Multiplication on Array...\n");
+int matrixChainOrder(int p[], int n) {
+    int** dp = (int**)malloc(n * sizeof(int*));
+    for (int i = 0; i < n; i++) dp[i] = (int*)calloc(n, sizeof(int));
+    
+    for (int L = 2; L < n; L++) {
+        for (int i = 1; i < n - L + 1; i++) {
+            int j = i + L - 1;
+            dp[i][j] = INT_MAX;
+            for (int k = i; k <= j - 1; k++) {
+                int q = dp[i][k] + dp[k + 1][j] + p[i - 1] * p[k] * p[j];
+                if (q < dp[i][j]) dp[i][j] = q;
+            }
+        }
+    }
+    int res = dp[1][n - 1];
+    for (int i = 0; i < n; i++) free(dp[i]);
+    free(dp);
+    return res;
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    matrix_chain_multiplication_on_array(arr, n);
+    int arr[] = {1, 2, 3, 4};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    printf("Min multiplications: %d\n", matrixChainOrder(arr, n));
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void matrix_chain_multiplication_on_linked_list(struct Node* head) {
-    // Implement Matrix Chain Multiplication logic for Linked List
-    printf("Executing Matrix Chain Multiplication on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void matrix_chain_multiplication_on_tree(struct TreeNode* root) {
-    // Implement Matrix Chain Multiplication logic for Tree
-    printf("Executing Matrix Chain Multiplication on Tree...\n");
-}
-```
-
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
-
-## Positives and Negatives
-### Positives:
-- Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
-
-### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- **Time Complexity:** O(N^2) or similar depending on states.
+- **Space Complexity:** O(N^2) or similar auxiliary space.

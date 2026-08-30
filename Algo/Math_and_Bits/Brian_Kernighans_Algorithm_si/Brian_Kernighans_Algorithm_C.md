@@ -21,8 +21,16 @@
 #include <stdlib.h>
 
 void brian_kernighans_algorithm_on_array(int arr[], int n) {
-    // Implement Brian Kernighans Algorithm logic for Array
     printf("Executing Brian Kernighans Algorithm on Array...\n");
+    for (int i = 0; i < n; i++) {
+        int count = 0;
+        int val = arr[i];
+        while (val) {
+            val &= (val - 1);
+            count++;
+        }
+        printf("%d: %d set bits\n", arr[i], count);
+    }
 }
 
 int main() {
@@ -44,8 +52,18 @@ struct Node {
 };
 
 void brian_kernighans_algorithm_on_linked_list(struct Node* head) {
-    // Implement Brian Kernighans Algorithm logic for Linked List
     printf("Executing Brian Kernighans Algorithm on Linked List...\n");
+    struct Node* current = head;
+    while (current != NULL) {
+        int count = 0;
+        int val = current->data;
+        while (val) {
+            val &= (val - 1);
+            count++;
+        }
+        printf("%d: %d set bits\n", current->data, count);
+        current = current->next;
+    }
 }
 ```
 
@@ -60,14 +78,24 @@ struct TreeNode {
 };
 
 void brian_kernighans_algorithm_on_tree(struct TreeNode* root) {
-    // Implement Brian Kernighans Algorithm logic for Tree
-    printf("Executing Brian Kernighans Algorithm on Tree...\n");
+    if (root == NULL) return;
+    brian_kernighans_algorithm_on_tree(root->left);
+    
+    int count = 0;
+    int val = root->data;
+    while (val) {
+        val &= (val - 1);
+        count++;
+    }
+    printf("%d: %d set bits\n", root->data, count);
+    
+    brian_kernighans_algorithm_on_tree(root->right);
 }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O(K) per element, where K is the number of set bits. O(N * K) for N elements.
+- **Space Complexity:** O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
 
 ## Positives and Negatives
 ### Positives:

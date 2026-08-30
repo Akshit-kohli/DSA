@@ -13,14 +13,36 @@
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
+void dfs_util(int u, const vector<vector<int>>& adj, vector<bool>& visited) {
+    visited[u] = true;
+    cout << u << " ";
+    for (int v = 0; v < adj.size(); ++v) {
+        if (adj[u][v] == 1 && !visited[v]) {
+            dfs_util(v, adj, visited);
+        }
+    }
+}
+
 void run_DFS_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using DFS principles." << endl;
+    int V = 4;
+    vector<vector<int>> adj = {
+        {0, 1, 1, 0},
+        {1, 0, 0, 1},
+        {1, 0, 0, 1},
+        {0, 1, 1, 0}
+    };
+    
+    vector<bool> visited(V, false);
+    cout << "DFS (Adjacency Matrix): ";
+    for (int i = 0; i < V; ++i) {
+        if (!visited[i]) {
+            dfs_util(i, adj, visited);
+        }
+    }
+    cout << endl;
 }
 
 int main() {
@@ -35,16 +57,37 @@ int main() {
 **Answer:**
 ```cpp
 #include <iostream>
+#include <vector>
 #include <list>
-#include <algorithm>
 
 using namespace std;
 
+void dfs_util_list(int u, const vector<list<int>>& adj, vector<bool>& visited) {
+    visited[u] = true;
+    cout << u << " ";
+    for (int v : adj[u]) {
+        if (!visited[v]) {
+            dfs_util_list(v, adj, visited);
+        }
+    }
+}
+
 void run_DFS_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
+    int V = 4;
+    vector<list<int>> adj(V);
+    adj[0].push_back(1);
+    adj[0].push_back(2);
+    adj[1].push_back(3);
+    adj[2].push_back(3);
     
-    // Process linked list
-    cout << "Processed Linked List using DFS principles." << endl;
+    vector<bool> visited(V, false);
+    cout << "DFS (Adjacency List): ";
+    for (int i = 0; i < V; ++i) {
+        if (!visited[i]) {
+            dfs_util_list(i, adj, visited);
+        }
+    }
+    cout << endl;
 }
 ```
 
@@ -54,14 +97,32 @@ void run_DFS_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
 
 using namespace std;
 
+struct TreeNode {
+    int val;
+    TreeNode *left;
+    TreeNode *right;
+    TreeNode(int x) : val(x), left(NULL), right(NULL) {}
+};
+
+void dfs_tree(TreeNode* root) {
+    if (!root) return;
+    cout << root->val << " "; // Pre-order traversal
+    dfs_tree(root->left);
+    dfs_tree(root->right);
+}
+
 void run_DFS_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+    TreeNode* root = new TreeNode(1);
+    root->left = new TreeNode(2);
+    root->right = new TreeNode(3);
+    root->left->left = new TreeNode(4);
+    root->left->right = new TreeNode(5);
     
-    // Process tree elements
-    cout << "Processed Tree using DFS principles." << endl;
+    cout << "DFS (Tree Pre-order): ";
+    dfs_tree(root);
+    cout << endl;
 }
 ```

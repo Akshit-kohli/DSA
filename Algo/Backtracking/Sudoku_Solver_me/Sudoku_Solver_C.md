@@ -10,70 +10,99 @@
 
 ## Information
 `Sudoku Solver` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Sudoku Solver` could be adapted for Arrays, Linked Lists, and Trees.
+- It is commonly used to demonstrate recursion and backtracking on a 2D matrix.
 
 ## C Implementation
 
-### Array Implementation
+### Standard Implementation (Array/Grid)
 ```c
 #include <stdio.h>
-#include <stdlib.h>
+#include <stdbool.h>
 
-void sudoku_solver_on_array(int arr[], int n) {
-    // Implement Sudoku Solver logic for Array
-    printf("Executing Sudoku Solver on Array...\n");
+#define N 9
+
+void printGrid(int grid[N][N]) {
+    for (int row = 0; row < N; row++) {
+        for (int col = 0; col < N; col++) {
+            printf("%2d", grid[row][col]);
+        }
+        printf("\n");
+    }
+}
+
+bool isSafe(int grid[N][N], int row, int col, int num) {
+    for (int x = 0; x <= 8; x++)
+        if (grid[row][x] == num)
+            return false;
+            
+    for (int x = 0; x <= 8; x++)
+        if (grid[x][col] == num)
+            return false;
+            
+    int startRow = row - row % 3, startCol = col - col % 3;
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++)
+            if (grid[i + startRow][j + startCol] == num)
+                return false;
+                
+    return true;
+}
+
+bool solveSudoku(int grid[N][N], int row, int col) {
+    if (row == N - 1 && col == N)
+        return true;
+        
+    if (col == N) {
+        row++;
+        col = 0;
+    }
+    
+    if (grid[row][col] > 0)
+        return solveSudoku(grid, row, col + 1);
+        
+    for (int num = 1; num <= N; num++) {
+        if (isSafe(grid, row, col, num)) {
+            grid[row][col] = num;
+            if (solveSudoku(grid, row, col + 1))
+                return true;
+        }
+        grid[row][col] = 0;
+    }
+    return false;
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    sudoku_solver_on_array(arr, n);
+    int grid[N][N] = {
+        { 3, 0, 6, 5, 0, 8, 4, 0, 0 },
+        { 5, 2, 0, 0, 0, 0, 0, 0, 0 },
+        { 0, 8, 7, 0, 0, 0, 0, 3, 1 },
+        { 0, 0, 3, 0, 1, 0, 0, 8, 0 },
+        { 9, 0, 0, 8, 6, 3, 0, 0, 5 },
+        { 0, 5, 0, 0, 9, 0, 6, 0, 0 },
+        { 1, 3, 0, 0, 0, 0, 2, 5, 0 },
+        { 0, 0, 0, 0, 0, 0, 0, 7, 4 },
+        { 0, 0, 5, 2, 0, 6, 3, 0, 0 }
+    };
+    
+    if (solveSudoku(grid, 0, 0))
+        printGrid(grid);
+    else
+        printf("No solution exists");
+        
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void sudoku_solver_on_linked_list(struct Node* head) {
-    // Implement Sudoku Solver logic for Linked List
-    printf("Executing Sudoku Solver on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void sudoku_solver_on_tree(struct TreeNode* root) {
-    // Implement Sudoku Solver logic for Tree
-    printf("Executing Sudoku Solver on Tree...\n");
-}
-```
+*Note: Linked List and Tree implementations are omitted as they are not suitable data structures for this problem.*
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O(9^(N*N)). For every unassigned index, there are 9 possible options.
+- **Space Complexity:** O(N*N) for the 2D array matrix and recursion stack space.
 
 ## Positives and Negatives
 ### Positives:
 - Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
+- Efficient enough for typical 9x9 puzzles.
 
 ### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- The time complexity can grow large if the search space isn't constrained effectively.

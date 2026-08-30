@@ -1,79 +1,88 @@
-# Z Algorithm
+# Z-Algorithm
 
 ## Definition
-**What it does:** Finds all occurrences of a pattern in a text in linear time using a Z-array.
+**What it does:** A linear time string matching algorithm that builds a Z-array. The Z-array stores the length of the longest substring starting from index i which is also a prefix of the string.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Linear time pattern matching; an alternative to KMP.
+**When to use it / Signature Trait:** Exact string matching in O(N+M) time. Very effective for competitive programming and places where concatenating pattern and text `P$T` is practical.
 
 ---
 
-## Information
-`Z Algorithm` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Z Algorithm` could be adapted for Arrays, Linked Lists, and Trees.
-
 ## C Implementation
 
-### Array Implementation
+### String Implementation
 ```c
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 
-void z_algorithm_on_array(int arr[], int n) {
-    // Implement Z Algorithm logic for Array
-    printf("Executing Z Algorithm on Array...\n");
+void getZarr(char* str, int* Z, int n) {
+    int L = 0, R = 0;
+    for (int i = 1; i < n; i++) {
+        if (i > R) {
+            L = R = i;
+            while (R < n && str[R - L] == str[R])
+                R++;
+            Z[i] = R - L;
+            R--;
+        } else {
+            int k = i - L;
+            if (Z[k] < R - i + 1)
+                Z[i] = Z[k];
+            else {
+                L = i;
+                while (R < n && str[R - L] == str[R])
+                    R++;
+                Z[i] = R - L;
+                R--;
+            }
+        }
+    }
+}
+
+void ZSearch(char* pat, char* txt) {
+    int m = strlen(pat);
+    int n = strlen(txt);
+    
+    if (m == 0) return;
+
+    // Create concatenated string "P$T"
+    int l = m + n + 1;
+    char* concat = (char*)malloc(l + 1);
+    strcpy(concat, pat);
+    strcat(concat, "$");
+    strcat(concat, txt);
+
+    int* Z = (int*)calloc(l, sizeof(int));
+    getZarr(concat, Z, l);
+
+    for (int i = 0; i < l; i++) {
+        if (Z[i] == m) {
+            // index in text is i - m - 1
+            printf("Pattern found at index %d\n", i - m - 1);
+        }
+    }
+    
+    free(concat);
+    free(Z);
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    z_algorithm_on_array(arr, n);
+    char txt[] = "GEEKS FOR GEEKS";
+    char pat[] = "GEEK";
+    ZSearch(pat, txt);
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void z_algorithm_on_linked_list(struct Node* head) {
-    // Implement Z Algorithm logic for Linked List
-    printf("Executing Z Algorithm on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void z_algorithm_on_tree(struct TreeNode* root) {
-    // Implement Z Algorithm logic for Tree
-    printf("Executing Z Algorithm on Tree...\n");
-}
-```
-
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O(N + M) where N is length of text and M is length of pattern.
+- **Space Complexity:** O(N + M) auxiliary space for the concatenated string and Z-array.
 
 ## Positives and Negatives
 ### Positives:
-- Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
+- Guarantees worst-case O(N+M) time complexity.
+- Often considered simpler to understand and code than KMP's LPS logic.
 
 ### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- Requires O(N+M) extra space which can be an issue for very large texts compared to KMP which only needs O(M) extra space.

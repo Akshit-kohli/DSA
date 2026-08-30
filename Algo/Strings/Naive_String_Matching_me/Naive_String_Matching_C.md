@@ -1,79 +1,59 @@
-# Naive String Matching
+# Naive String Matching Algorithm
 
 ## Definition
-**What it does:** Checks for a substring by comparing characters one by one.
+**What it does:** The simplest string matching algorithm that checks for the pattern at every possible starting position in the text.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Simple string matching without preprocessing.
+**When to use it / Signature Trait:** Short texts/patterns; when simplicity is preferred over performance.
 
 ---
 
-## Information
-`Naive String Matching` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Naive String Matching` could be adapted for Arrays, Linked Lists, and Trees.
-
 ## C Implementation
 
-### Array Implementation
+### String Implementation
 ```c
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 
-void naive_string_matching_on_array(int arr[], int n) {
-    // Implement Naive String Matching logic for Array
-    printf("Executing Naive String Matching on Array...\n");
+void naiveSearch(char* pat, char* txt) {
+    int m = strlen(pat);
+    int n = strlen(txt);
+
+    if (m == 0) return;
+
+    for (int i = 0; i <= n - m; i++) {
+        int j;
+        
+        // Check for pattern match starting at index i
+        for (j = 0; j < m; j++) {
+            if (txt[i + j] != pat[j])
+                break;
+        }
+
+        if (j == m) {
+            printf("Pattern found at index %d\n", i);
+        }
+    }
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    naive_string_matching_on_array(arr, n);
+    char txt[] = "AABAACAADAABAABA";
+    char pat[] = "AABA";
+    naiveSearch(pat, txt);
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void naive_string_matching_on_linked_list(struct Node* head) {
-    // Implement Naive String Matching logic for Linked List
-    printf("Executing Naive String Matching on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void naive_string_matching_on_tree(struct TreeNode* root) {
-    // Implement Naive String Matching logic for Tree
-    printf("Executing Naive String Matching on Tree...\n");
-}
-```
-
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O((N - M + 1) * M) worst-case time complexity, where N is text length and M is pattern length.
+- **Space Complexity:** O(1) auxiliary space.
 
 ## Positives and Negatives
 ### Positives:
-- Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
+- Extremely simple to understand and implement.
+- Requires no preprocessing of the pattern or text.
+- O(1) extra space.
 
 ### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- Inefficient for large texts and patterns.
+- Worst-case time complexity is O(N*M).

@@ -20,15 +20,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void fractional_knapsack_on_array(int arr[], int n) {
-    // Implement Fractional Knapsack logic for Array
-    printf("Executing Fractional Knapsack on Array...\n");
+struct Item {
+    int value, weight;
+};
+
+int compare_items(const void* a, const void* b) {
+    struct Item* item1 = (struct Item*)a;
+    struct Item* item2 = (struct Item*)b;
+    double r1 = (double)item1->value / item1->weight;
+    double r2 = (double)item2->value / item2->weight;
+    if (r1 < r2) return 1;
+    if (r1 > r2) return -1;
+    return 0;
+}
+
+void fractional_knapsack_on_array(struct Item arr[], int n, int W) {
+    qsort(arr, n, sizeof(struct Item), compare_items);
+    
+    double finalValue = 0.0;
+    for (int i = 0; i < n; i++) {
+        if (W >= arr[i].weight) {
+            W -= arr[i].weight;
+            finalValue += arr[i].value;
+        } else {
+            finalValue += arr[i].value * ((double)W / arr[i].weight);
+            break;
+        }
+    }
+    printf("Maximum value in Knapsack on Array = %.2f\n", finalValue);
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
+    struct Item arr[] = {{60, 10}, {100, 20}, {120, 30}};
     int n = sizeof(arr)/sizeof(arr[0]);
-    fractional_knapsack_on_array(arr, n);
+    int W = 50;
+    fractional_knapsack_on_array(arr, n, W);
     return 0;
 }
 ```
@@ -39,13 +65,27 @@ int main() {
 #include <stdlib.h>
 
 struct Node {
-    int data;
+    int value;
+    int weight;
     struct Node* next;
 };
 
-void fractional_knapsack_on_linked_list(struct Node* head) {
-    // Implement Fractional Knapsack logic for Linked List
-    printf("Executing Fractional Knapsack on Linked List...\n");
+// Assuming the linked list is already sorted by value/weight ratio descending
+void fractional_knapsack_on_linked_list(struct Node* head, int W) {
+    double finalValue = 0.0;
+    struct Node* current = head;
+    
+    while (current != NULL) {
+        if (W >= current->weight) {
+            W -= current->weight;
+            finalValue += current->value;
+        } else {
+            finalValue += current->value * ((double)W / current->weight);
+            break;
+        }
+        current = current->next;
+    }
+    printf("Maximum value in Knapsack on Linked List = %.2f\n", finalValue);
 }
 ```
 
@@ -55,13 +95,34 @@ void fractional_knapsack_on_linked_list(struct Node* head) {
 #include <stdlib.h>
 
 struct TreeNode {
-    int data;
+    int value;
+    int weight;
     struct TreeNode *left, *right;
 };
 
-void fractional_knapsack_on_tree(struct TreeNode* root) {
-    // Implement Fractional Knapsack logic for Tree
-    printf("Executing Fractional Knapsack on Tree...\n");
+// In-order traversal of a BST sorted by value/weight ratio descending
+void inorder_knapsack(struct TreeNode* root, int* W, double* finalValue) {
+    if (root == NULL || *W == 0) return;
+    
+    inorder_knapsack(root->left, W, finalValue);
+    
+    if (*W == 0) return;
+    
+    if (*W >= root->weight) {
+        *W -= root->weight;
+        *finalValue += root->value;
+    } else {
+        *finalValue += root->value * ((double)*W / root->weight);
+        *W = 0;
+    }
+    
+    inorder_knapsack(root->right, W, finalValue);
+}
+
+void fractional_knapsack_on_tree(struct TreeNode* root, int W) {
+    double finalValue = 0.0;
+    inorder_knapsack(root, &W, &finalValue);
+    printf("Maximum value in Knapsack on Tree = %.2f\n", finalValue);
 }
 ```
 
@@ -77,3 +138,4 @@ void fractional_knapsack_on_tree(struct TreeNode* root) {
 ### Negatives:
 - Can suffer from performance degradation if used on an incompatible data structure.
 - Some advanced algorithms have a steep learning curve or high space overhead.
+```

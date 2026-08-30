@@ -10,70 +10,95 @@
 
 ## Information
 `N Queens` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `N Queens` could be adapted for Arrays, Linked Lists, and Trees.
+- It operates on a grid/matrix to yield a specific output depending on the problem constraints.
 
 ## C Implementation
 
-### Array Implementation
+### Standard Implementation (Array/Grid)
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
-void n_queens_on_array(int arr[], int n) {
-    // Implement N Queens logic for Array
-    printf("Executing N Queens on Array...\n");
+void printSolution(int** board, int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            printf("%s ", board[i][j] ? "Q" : ".");
+        }
+        printf("\n");
+    }
+    printf("\n");
+}
+
+bool isSafe(int** board, int row, int col, int n) {
+    int i, j;
+
+    for (i = 0; i < col; i++)
+        if (board[row][i])
+            return false;
+
+    for (i = row, j = col; i >= 0 && j >= 0; i--, j--)
+        if (board[i][j])
+            return false;
+
+    for (i = row, j = col; j >= 0 && i < n; i++, j--)
+        if (board[i][j])
+            return false;
+
+    return true;
+}
+
+bool solveNQUtil(int** board, int col, int n) {
+    if (col >= n) {
+        printSolution(board, n);
+        return true;
+    }
+
+    bool res = false;
+    for (int i = 0; i < n; i++) {
+        if (isSafe(board, i, col, n)) {
+            board[i][col] = 1;
+            res = solveNQUtil(board, col + 1, n) || res;
+            board[i][col] = 0;
+        }
+    }
+    return res;
+}
+
+void solveNQ(int n) {
+    int** board = (int**)malloc(n * sizeof(int*));
+    for (int i = 0; i < n; i++) {
+        board[i] = (int*)calloc(n, sizeof(int));
+    }
+
+    if (!solveNQUtil(board, 0, n)) {
+        printf("Solution does not exist\n");
+    }
+
+    for (int i = 0; i < n; i++) {
+        free(board[i]);
+    }
+    free(board);
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    n_queens_on_array(arr, n);
+    int n = 4;
+    printf("N Queens solutions for N = %d:\n\n", n);
+    solveNQ(n);
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void n_queens_on_linked_list(struct Node* head) {
-    // Implement N Queens logic for Linked List
-    printf("Executing N Queens on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void n_queens_on_tree(struct TreeNode* root) {
-    // Implement N Queens logic for Tree
-    printf("Executing N Queens on Tree...\n");
-}
-```
+*Note: Linked List and Tree implementations are omitted as they are not suitable data structures for this algorithm.*
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:** O(N!) in the worst case as it explores all possible configurations.
+- **Space Complexity:** O(N^2) for the board matrix, or O(N) if optimized using 1D arrays for column/diagonal tracking.
 
 ## Positives and Negatives
 ### Positives:
 - Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
+- Great for demonstrating constraint satisfaction and backtracking concepts.
 
 ### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- Exponential time complexity makes it very slow for large N.

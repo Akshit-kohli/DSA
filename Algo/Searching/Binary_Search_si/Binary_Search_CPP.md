@@ -1,8 +1,8 @@
 # Binary Search in C++
 
 ## Definition & Identification
-- **Definition:** Repeatedly divides a sorted list in half to find a target value.
-- **Pehchan (When to use):** Sorted arrays; O(log n) time requirement; finding an element or boundary condition.
+- **Definition:** Searches for a target element using the Binary Search strategy.
+- **Pehchan (When to use):** Dependent on algorithm properties.
 
 ---
 
@@ -14,13 +14,16 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
 void run_Binary_Search_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Binary Search principles." << endl;
+    vector<int> data = {1, 2, 4, 5, 9};
+    int target = 4;
+    bool found = binary_search(data.begin(), data.end(), target);
+    if (found) cout << "Element found using std::binary_search." << endl;
+    else cout << "Element not found." << endl;
 }
 
 int main() {
@@ -41,10 +44,10 @@ int main() {
 using namespace std;
 
 void run_Binary_Search_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Binary Search principles." << endl;
+    list<int> dataList = {1, 2, 4, 5, 9};
+    int target = 4;
+    bool found = binary_search(dataList.begin(), dataList.end(), target);
+    if (found) cout << "Element found using std::binary_search on list." << endl;
 }
 ```
 
@@ -54,14 +57,14 @@ void run_Binary_Search_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set> 
 
 using namespace std;
 
 void run_Binary_Search_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Binary Search principles." << endl;
+    set<int> dataTree = {1, 2, 4, 5, 9};
+    int target = 4;
+    auto it = dataTree.find(target); // set::find is O(log N)
+    if (it != dataTree.end()) cout << "Element found using set::find." << endl;
 }
 ```

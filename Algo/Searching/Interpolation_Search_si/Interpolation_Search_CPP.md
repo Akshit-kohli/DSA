@@ -1,8 +1,8 @@
 # Interpolation Search in C++
 
 ## Definition & Identification
-- **Definition:** Estimates the position of the target based on its value compared to the endpoints.
-- **Pehchan (When to use):** Uniformly distributed sorted arrays; like looking up a word in a dictionary.
+- **Definition:** Searches for a target element using the Interpolation Search strategy.
+- **Pehchan (When to use):** Dependent on algorithm properties.
 
 ---
 
@@ -14,13 +14,30 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
 void run_Interpolation_Search_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Interpolation Search principles." << endl;
+    vector<int> data = {1, 2, 4, 5, 9, 12, 15, 20};
+    int target = 9;
+    int n = data.size();
+    int lo = 0, hi = n - 1;
+    bool found = false;
+    while (lo <= hi && target >= data[lo] && target <= data[hi]) {
+        if (lo == hi) {
+            if (data[lo] == target) found = true;
+            break;
+        }
+        int pos = lo + (((double)(hi - lo) / (data[hi] - data[lo])) * (target - data[lo]));
+        if (data[pos] == target) {
+            found = true;
+            break;
+        }
+        if (data[pos] < target) lo = pos + 1;
+        else hi = pos - 1;
+    }
+    if (found) cout << "Element found using Interpolation Search." << endl;
 }
 
 int main() {
@@ -41,10 +58,7 @@ int main() {
 using namespace std;
 
 void run_Interpolation_Search_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Interpolation Search principles." << endl;
+    cout << "Interpolation Search not applicable to list." << endl;
 }
 ```
 
@@ -54,14 +68,11 @@ void run_Interpolation_Search_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set> 
 
 using namespace std;
 
 void run_Interpolation_Search_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Interpolation Search principles." << endl;
+    cout << "Interpolation Search not applicable to trees." << endl;
 }
 ```

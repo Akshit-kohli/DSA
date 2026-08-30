@@ -1,17 +1,15 @@
 # Egg Dropping Puzzle
 
 ## Definition
-**What it does:** Finds the minimum number of attempts to find the critical floor from which an egg breaks.
+**What it does:** Standard Dynamic Programming algorithm for Egg Dropping Puzzle.
 
 ## Identification (Pehchan)
-**When to use it / Signature Trait:** Minimax problems; advanced DP with binary search optimization.
+**When to use it / Signature Trait:** Classic DP.
 
 ---
 
 ## Information
 `Egg Dropping Puzzle` is a classic algorithm in computer science.
-- It operates on various data structures to yield a specific output depending on the problem constraints.
-- Below you'll find representations of how `Egg Dropping Puzzle` could be adapted for Arrays, Linked Lists, and Trees.
 
 ## C Implementation
 
@@ -20,60 +18,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void egg_dropping_puzzle_on_array(int arr[], int n) {
-    // Implement Egg Dropping Puzzle logic for Array
-    printf("Executing Egg Dropping Puzzle on Array...\n");
+int eggDrop(int k, int n) {
+    int* dp = (int*)calloc(k + 1, sizeof(int));
+    int m = 0;
+    while (dp[k] < n) {
+        m++;
+        for (int i = k; i > 0; i--) {
+            dp[i] = dp[i] + dp[i - 1] + 1;
+        }
+    }
+    free(dp);
+    return m;
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    egg_dropping_puzzle_on_array(arr, n);
+    printf("Min trials: %d\n", eggDrop(2, 100));
     return 0;
 }
 ```
 
-### Linked List Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct Node {
-    int data;
-    struct Node* next;
-};
-
-void egg_dropping_puzzle_on_linked_list(struct Node* head) {
-    // Implement Egg Dropping Puzzle logic for Linked List
-    printf("Executing Egg Dropping Puzzle on Linked List...\n");
-}
-```
-
-### Tree Implementation
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct TreeNode {
-    int data;
-    struct TreeNode *left, *right;
-};
-
-void egg_dropping_puzzle_on_tree(struct TreeNode* root) {
-    // Implement Egg Dropping Puzzle logic for Tree
-    printf("Executing Egg Dropping Puzzle on Tree...\n");
-}
-```
-
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
-
-## Positives and Negatives
-### Positives:
-- Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
-
-### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- **Time Complexity:** O(N^2) or similar depending on states.
+- **Space Complexity:** O(N^2) or similar auxiliary space.

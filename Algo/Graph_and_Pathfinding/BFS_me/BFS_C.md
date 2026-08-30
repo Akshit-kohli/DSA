@@ -19,16 +19,41 @@
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
-void bfs_on_array(int arr[], int n) {
-    // Implement BFS logic for Array
-    printf("Executing BFS on Array...\n");
+#define V 4
+
+void bfs_on_array(int adj[V][V], int start) {
+    bool visited[V] = {false};
+    int queue[V];
+    int front = 0, rear = 0;
+    
+    visited[start] = true;
+    queue[rear++] = start;
+    
+    printf("BFS (Adjacency Matrix): ");
+    while (front < rear) {
+        int u = queue[front++];
+        printf("%d ", u);
+        
+        for (int v = 0; v < V; v++) {
+            if (adj[u][v] == 1 && !visited[v]) {
+                visited[v] = true;
+                queue[rear++] = v;
+            }
+        }
+    }
+    printf("\n");
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    bfs_on_array(arr, n);
+    int adj[V][V] = {
+        {0, 1, 1, 0},
+        {1, 0, 0, 1},
+        {1, 0, 0, 1},
+        {0, 1, 1, 0}
+    };
+    bfs_on_array(adj, 0);
     return 0;
 }
 ```
@@ -37,15 +62,46 @@ int main() {
 ```c
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 struct Node {
     int data;
     struct Node* next;
 };
 
-void bfs_on_linked_list(struct Node* head) {
-    // Implement BFS logic for Linked List
-    printf("Executing BFS on Linked List...\n");
+void addEdge(struct Node* adj[], int u, int v) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = v;
+    newNode->next = adj[u];
+    adj[u] = newNode;
+}
+
+void bfs_on_linked_list(struct Node* adj[], int V, int start) {
+    bool visited[V];
+    for (int i = 0; i < V; i++) visited[i] = false;
+    
+    int queue[100];
+    int front = 0, rear = 0;
+    
+    visited[start] = true;
+    queue[rear++] = start;
+    
+    printf("BFS (Adjacency List): ");
+    while (front < rear) {
+        int u = queue[front++];
+        printf("%d ", u);
+        
+        struct Node* temp = adj[u];
+        while (temp) {
+            int v = temp->data;
+            if (!visited[v]) {
+                visited[v] = true;
+                queue[rear++] = v;
+            }
+            temp = temp->next;
+        }
+    }
+    printf("\n");
 }
 ```
 
@@ -59,9 +115,27 @@ struct TreeNode {
     struct TreeNode *left, *right;
 };
 
+struct TreeNode* createNode(int data) {
+    struct TreeNode* newNode = (struct TreeNode*)malloc(sizeof(struct TreeNode));
+    newNode->data = data;
+    newNode->left = newNode->right = NULL;
+    return newNode;
+}
+
 void bfs_on_tree(struct TreeNode* root) {
-    // Implement BFS logic for Tree
-    printf("Executing BFS on Tree...\n");
+    if (!root) return;
+    struct TreeNode* queue[100];
+    int front = 0, rear = 0;
+    
+    queue[rear++] = root;
+    printf("BFS (Tree Level Order): ");
+    while (front < rear) {
+        struct TreeNode* current = queue[front++];
+        printf("%d ", current->data);
+        if (current->left) queue[rear++] = current->left;
+        if (current->right) queue[rear++] = current->right;
+    }
+    printf("\n");
 }
 ```
 

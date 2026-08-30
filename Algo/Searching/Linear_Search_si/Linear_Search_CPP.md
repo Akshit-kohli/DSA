@@ -1,8 +1,8 @@
 # Linear Search in C++
 
 ## Definition & Identification
-- **Definition:** Checks every element in a list sequentially until the target is found.
-- **Pehchan (When to use):** Unsorted arrays; when you need to find an element and no order is guaranteed.
+- **Definition:** Searches for a target element using the Linear Search strategy.
+- **Pehchan (When to use):** Dependent on algorithm properties.
 
 ---
 
@@ -14,13 +14,15 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
 void run_Linear_Search_Array() {
     vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Linear Search principles." << endl;
+    int target = 9;
+    auto it = find(data.begin(), data.end(), target);
+    if (it != data.end()) cout << "Element found using std::find." << endl;
 }
 
 int main() {
@@ -42,9 +44,9 @@ using namespace std;
 
 void run_Linear_Search_LinkedList() {
     list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Linear Search principles." << endl;
+    int target = 9;
+    auto it = find(dataList.begin(), dataList.end(), target);
+    if (it != dataList.end()) cout << "Element found using std::find on list." << endl;
 }
 ```
 
@@ -54,14 +56,14 @@ void run_Linear_Search_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set> 
 
 using namespace std;
 
 void run_Linear_Search_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Linear Search principles." << endl;
+    set<int> dataTree = {4, 2, 9, 1, 5};
+    int target = 9;
+    auto it = find(dataTree.begin(), dataTree.end(), target);
+    if (it != dataTree.end()) cout << "Element found using std::find on tree." << endl;
 }
 ```

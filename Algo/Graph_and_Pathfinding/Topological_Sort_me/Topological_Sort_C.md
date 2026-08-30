@@ -20,15 +20,63 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void topological_sort_on_array(int arr[], int n) {
-    // Implement Topological Sort logic for Array
-    printf("Executing Topological Sort on Array...\n");
+void topological_sort_on_array(int V, int adj[V][V]) {
+    int* inDegree = (int*)calloc(V, sizeof(int));
+    for (int i = 0; i < V; ++i) {
+        for (int j = 0; j < V; ++j) {
+            if (adj[i][j]) {
+                inDegree[j]++;
+            }
+        }
+    }
+
+    int* queue = (int*)malloc(V * sizeof(int));
+    int front = 0, rear = 0;
+
+    for (int i = 0; i < V; ++i) {
+        if (inDegree[i] == 0) {
+            queue[rear++] = i;
+        }
+    }
+
+    int count = 0;
+    int* topoOrder = (int*)malloc(V * sizeof(int));
+
+    while (front < rear) {
+        int u = queue[front++];
+        topoOrder[count++] = u;
+
+        for (int v = 0; v < V; ++v) {
+            if (adj[u][v]) {
+                inDegree[v]--;
+                if (inDegree[v] == 0) {
+                    queue[rear++] = v;
+                }
+            }
+        }
+    }
+
+    printf("Topological Sort (Adjacency Matrix): ");
+    for (int i = 0; i < count; ++i) {
+        printf("%d ", topoOrder[i]);
+    }
+    printf("\n");
+
+    free(inDegree);
+    free(queue);
+    free(topoOrder);
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
-    topological_sort_on_array(arr, n);
+    int V = 5;
+    int adj[5][5] = {
+        {0, 1, 0, 0, 0},
+        {0, 0, 1, 0, 0},
+        {0, 0, 0, 1, 1},
+        {0, 0, 0, 0, 0},
+        {0, 0, 0, 1, 0}
+    };
+    topological_sort_on_array(V, adj);
     return 0;
 }
 ```
@@ -39,13 +87,63 @@ int main() {
 #include <stdlib.h>
 
 struct Node {
-    int data;
+    int vertex;
     struct Node* next;
 };
 
-void topological_sort_on_linked_list(struct Node* head) {
-    // Implement Topological Sort logic for Linked List
-    printf("Executing Topological Sort on Linked List...\n");
+void addEdge(struct Node** adj, int u, int v) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->vertex = v;
+    newNode->next = adj[u];
+    adj[u] = newNode;
+}
+
+void topological_sort_on_linked_list(struct Node** adj, int V) {
+    int* inDegree = (int*)calloc(V, sizeof(int));
+    for (int i = 0; i < V; ++i) {
+        struct Node* temp = adj[i];
+        while (temp != NULL) {
+            inDegree[temp->vertex]++;
+            temp = temp->next;
+        }
+    }
+
+    int* queue = (int*)malloc(V * sizeof(int));
+    int front = 0, rear = 0;
+
+    for (int i = 0; i < V; ++i) {
+        if (inDegree[i] == 0) {
+            queue[rear++] = i;
+        }
+    }
+
+    int count = 0;
+    int* topoOrder = (int*)malloc(V * sizeof(int));
+
+    while (front < rear) {
+        int u = queue[front++];
+        topoOrder[count++] = u;
+
+        struct Node* temp = adj[u];
+        while (temp != NULL) {
+            int v = temp->vertex;
+            inDegree[v]--;
+            if (inDegree[v] == 0) {
+                queue[rear++] = v;
+            }
+            temp = temp->next;
+        }
+    }
+
+    printf("Topological Sort (Adjacency List): ");
+    for (int i = 0; i < count; ++i) {
+        printf("%d ", topoOrder[i]);
+    }
+    printf("\n");
+
+    free(inDegree);
+    free(queue);
+    free(topoOrder);
 }
 ```
 
@@ -59,9 +157,12 @@ struct TreeNode {
     struct TreeNode *left, *right;
 };
 
+// Topological Sort on a directed tree (root to leaves) is equivalent to Pre-order traversal
 void topological_sort_on_tree(struct TreeNode* root) {
-    // Implement Topological Sort logic for Tree
-    printf("Executing Topological Sort on Tree...\n");
+    if (root == NULL) return;
+    printf("%d ", root->data);
+    topological_sort_on_tree(root->left);
+    topological_sort_on_tree(root->right);
 }
 ```
 

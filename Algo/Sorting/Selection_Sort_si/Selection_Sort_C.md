@@ -20,15 +20,50 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+void swap(int *xp, int *yp) {
+    int temp = *xp;
+    *xp = *yp;
+    *yp = temp;
+}
+
 void selection_sort_on_array(int arr[], int n) {
-    // Implement Selection Sort logic for Array
-    printf("Executing Selection Sort on Array...\n");
+    int i, j, min_idx;
+    
+    // One by one move boundary of unsorted subarray
+    for (i = 0; i < n - 1; i++) {
+        // Find the minimum element in unsorted array
+        min_idx = i;
+        for (j = i + 1; j < n; j++) {
+            if (arr[j] < arr[min_idx]) {
+                min_idx = j;
+            }
+        }
+        
+        // Swap the found minimum element with the first element of unsorted part
+        if (min_idx != i) {
+            swap(&arr[min_idx], &arr[i]);
+        }
+    }
+}
+
+void print_array(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+    printf("\n");
 }
 
 int main() {
-    int arr[] = {10, 20, 30, 40, 50};
-    int n = sizeof(arr)/sizeof(arr[0]);
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    
+    printf("Original array:\n");
+    print_array(arr, n);
+    
     selection_sort_on_array(arr, n);
+    
+    printf("Sorted array:\n");
+    print_array(arr, n);
     return 0;
 }
 ```
@@ -44,8 +79,38 @@ struct Node {
 };
 
 void selection_sort_on_linked_list(struct Node* head) {
-    // Implement Selection Sort logic for Linked List
-    printf("Executing Selection Sort on Linked List...\n");
+    struct Node* temp = head;
+    
+    // Traverse the linked list
+    while (temp != NULL) {
+        struct Node* min_node = temp;
+        struct Node* r = temp->next;
+        
+        // Find minimum element in the remaining unsorted linked list
+        while (r != NULL) {
+            if (r->data < min_node->data) {
+                min_node = r;
+            }
+            r = r->next;
+        }
+        
+        // Swap values between current node and minimum node
+        if (min_node != temp) {
+            int swap_val = temp->data;
+            temp->data = min_node->data;
+            min_node->data = swap_val;
+        }
+        
+        temp = temp->next;
+    }
+}
+
+void print_list(struct Node* node) {
+    while (node != NULL) {
+        printf("%d ", node->data);
+        node = node->next;
+    }
+    printf("\n");
 }
 ```
 
@@ -59,21 +124,54 @@ struct TreeNode {
     struct TreeNode *left, *right;
 };
 
+// Helper function to find the node with minimum value in a binary tree subtree
+struct TreeNode* find_min_node(struct TreeNode* root) {
+    if (root == NULL) return NULL;
+    
+    struct TreeNode* min_node = root;
+    struct TreeNode* left_min = find_min_node(root->left);
+    struct TreeNode* right_min = find_min_node(root->right);
+    
+    if (left_min != NULL && left_min->data < min_node->data) {
+        min_node = left_min;
+    }
+    if (right_min != NULL && right_min->data < min_node->data) {
+        min_node = right_min;
+    }
+    
+    return min_node;
+}
+
+// Tree selection sort: repeatedly finds minimum in subtree and swaps with current node
 void selection_sort_on_tree(struct TreeNode* root) {
-    // Implement Selection Sort logic for Tree
-    printf("Executing Selection Sort on Tree...\n");
+    if (root == NULL) return;
+    
+    struct TreeNode* min_node = find_min_node(root);
+    if (min_node != root) {
+        int temp = root->data;
+        root->data = min_node->data;
+        min_node->data = temp;
+    }
+    
+    selection_sort_on_tree(root->left);
+    selection_sort_on_tree(root->right);
 }
 ```
 
 ## Complexity
-- **Time Complexity:** Varies based on the exact structure, typically between O(1) to O(N^2) or O(V+E) for graphs.
-- **Space Complexity:** Typically O(1) auxiliary space, or O(N) for recursive call stacks / auxiliary structures.
+- **Time Complexity:**
+  - **Best Case:** O(N^2) (Always compares all pairs)
+  - **Average Case:** O(N^2)
+  - **Worst Case:** O(N^2)
+- **Space Complexity:** O(1) auxiliary space (In-place sorting algorithm)
 
 ## Positives and Negatives
 ### Positives:
-- Provides a structured approach to solving specific computational problems.
-- Can be highly efficient when paired with the right data structure.
+- Simple to understand and implement.
+- In-place sorting algorithm requiring only O(1) auxiliary space.
+- Minimizes memory writes: makes at most O(N) swaps, which is optimal when write operations are expensive.
 
 ### Negatives:
-- Can suffer from performance degradation if used on an incompatible data structure.
-- Some advanced algorithms have a steep learning curve or high space overhead.
+- Time complexity is O(N^2) even if the input is already sorted.
+- Inefficient on large datasets compared to O(N log N) algorithms.
+- Default array implementation is not stable.

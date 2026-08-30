@@ -1,8 +1,8 @@
 # Ternary Search in C++
 
 ## Definition & Identification
-- **Definition:** Divides the list into three parts to find a target or find the maximum/minimum of a unimodal function.
-- **Pehchan (When to use):** Unimodal functions (increasing then decreasing, or vice versa); sorted arrays.
+- **Definition:** Searches for a target element using the Ternary Search strategy.
+- **Pehchan (When to use):** Dependent on algorithm properties.
 
 ---
 
@@ -14,13 +14,30 @@
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 
 using namespace std;
 
 void run_Ternary_Search_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Ternary Search principles." << endl;
+    vector<int> data = {1, 2, 4, 5, 9, 12, 15, 20};
+    int target = 9;
+    int l = 0, r = data.size() - 1;
+    bool found = false;
+    while (l <= r) {
+        int mid1 = l + (r - l) / 3;
+        int mid2 = r - (r - l) / 3;
+        if (data[mid1] == target || data[mid2] == target) {
+            found = true;
+            break;
+        }
+        if (target < data[mid1]) r = mid1 - 1;
+        else if (target > data[mid2]) l = mid2 + 1;
+        else {
+            l = mid1 + 1;
+            r = mid2 - 1;
+        }
+    }
+    if (found) cout << "Element found using Ternary Search." << endl;
 }
 
 int main() {
@@ -41,10 +58,7 @@ int main() {
 using namespace std;
 
 void run_Ternary_Search_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
-    
-    // Process linked list
-    cout << "Processed Linked List using Ternary Search principles." << endl;
+    cout << "Ternary Search not applicable to list." << endl;
 }
 ```
 
@@ -54,14 +68,11 @@ void run_Ternary_Search_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set> 
 
 using namespace std;
 
 void run_Ternary_Search_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
-    
-    // Process tree elements
-    cout << "Processed Tree using Ternary Search principles." << endl;
+    cout << "Ternary Search not applicable to trees." << endl;
 }
 ```

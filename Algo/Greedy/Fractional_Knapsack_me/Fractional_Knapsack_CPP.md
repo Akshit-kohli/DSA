@@ -17,10 +17,33 @@
 
 using namespace std;
 
+struct Item {
+    int value, weight;
+};
+
+bool compareItem(Item a, Item b) {
+    double r1 = (double)a.value / a.weight;
+    double r2 = (double)b.value / b.weight;
+    return r1 > r2;
+}
+
 void run_Fractional_Knapsack_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Fractional Knapsack principles." << endl;
+    int W = 50; // Weight of knapsack
+    vector<Item> items = {{60, 10}, {100, 20}, {120, 30}};
+    
+    sort(items.begin(), items.end(), compareItem);
+    
+    double finalValue = 0.0;
+    for (const auto& item : items) {
+        if (W >= item.weight) {
+            W -= item.weight;
+            finalValue += item.value;
+        } else {
+            finalValue += item.value * ((double)W / item.weight);
+            break;
+        }
+    }
+    cout << "Maximum value in Knapsack (Array) = " << finalValue << endl;
 }
 
 int main() {
@@ -36,15 +59,36 @@ int main() {
 ```cpp
 #include <iostream>
 #include <list>
-#include <algorithm>
 
 using namespace std;
 
+struct Item {
+    int value, weight;
+};
+
+bool compareItem(const Item& a, const Item& b) {
+    double r1 = (double)a.value / a.weight;
+    double r2 = (double)b.value / b.weight;
+    return r1 > r2;
+}
+
 void run_Fractional_Knapsack_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
+    int W = 50;
+    list<Item> items = {{60, 10}, {100, 20}, {120, 30}};
     
-    // Process linked list
-    cout << "Processed Linked List using Fractional Knapsack principles." << endl;
+    items.sort(compareItem);
+    
+    double finalValue = 0.0;
+    for (const auto& item : items) {
+        if (W >= item.weight) {
+            W -= item.weight;
+            finalValue += item.value;
+        } else {
+            finalValue += item.value * ((double)W / item.weight);
+            break;
+        }
+    }
+    cout << "Maximum value in Knapsack (Linked List) = " << finalValue << endl;
 }
 ```
 
@@ -54,14 +98,35 @@ void run_Fractional_Knapsack_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set>
 
 using namespace std;
 
-void run_Fractional_Knapsack_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+struct Item {
+    int value, weight;
     
-    // Process tree elements
-    cout << "Processed Tree using Fractional Knapsack principles." << endl;
+    bool operator<(const Item& other) const {
+        double r1 = (double)value / weight;
+        double r2 = (double)other.value / other.weight;
+        if (r1 == r2) return weight < other.weight;
+        return r1 > r2; // Sort in descending order of ratio
+    }
+};
+
+void run_Fractional_Knapsack_Tree() {
+    int W = 50;
+    set<Item> items = {{60, 10}, {100, 20}, {120, 30}};
+    
+    double finalValue = 0.0;
+    for (const auto& item : items) {
+        if (W >= item.weight) {
+            W -= item.weight;
+            finalValue += item.value;
+        } else {
+            finalValue += item.value * ((double)W / item.weight);
+            break;
+        }
+    }
+    cout << "Maximum value in Knapsack (Tree) = " << finalValue << endl;
 }
 ```

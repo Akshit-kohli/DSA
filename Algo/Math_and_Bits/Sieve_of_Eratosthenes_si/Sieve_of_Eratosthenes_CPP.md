@@ -13,14 +13,26 @@
 ```cpp
 #include <iostream>
 #include <vector>
-#include <algorithm>
 
 using namespace std;
 
 void run_Sieve_of_Eratosthenes_Array() {
-    vector<int> data = {4, 2, 9, 1, 5};
-    // Leveraging C++ standard library inbuilt functions where applicable
-    cout << "Processed Array using Sieve of Eratosthenes principles." << endl;
+    int n = 50;
+    vector<bool> is_prime(n + 1, true);
+    is_prime[0] = is_prime[1] = false;
+    
+    for (int p = 2; p * p <= n; p++) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= n; i += p)
+                is_prime[i] = false;
+        }
+    }
+    
+    cout << "Primes in Array up to " << n << ": ";
+    for (int p = 2; p <= n; p++) {
+        if (is_prime[p]) cout << p << " ";
+    }
+    cout << endl;
 }
 
 int main() {
@@ -36,15 +48,30 @@ int main() {
 ```cpp
 #include <iostream>
 #include <list>
-#include <algorithm>
+#include <vector>
 
 using namespace std;
 
 void run_Sieve_of_Eratosthenes_LinkedList() {
-    list<int> dataList = {4, 2, 9, 1, 5};
+    int n = 50;
+    vector<bool> is_prime(n + 1, true);
+    is_prime[0] = is_prime[1] = false;
     
-    // Process linked list
-    cout << "Processed Linked List using Sieve of Eratosthenes principles." << endl;
+    for (int p = 2; p * p <= n; p++) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= n; i += p)
+                is_prime[i] = false;
+        }
+    }
+    
+    list<int> primeList;
+    for (int p = 2; p <= n; p++) {
+        if (is_prime[p]) primeList.push_back(p);
+    }
+    
+    cout << "Primes in Linked List: ";
+    for (int p : primeList) cout << p << " ";
+    cout << endl;
 }
 ```
 
@@ -54,14 +81,30 @@ void run_Sieve_of_Eratosthenes_LinkedList() {
 **Answer:**
 ```cpp
 #include <iostream>
-#include <set> // Using std::set as an inbuilt balanced Binary Search Tree
+#include <set>
+#include <vector>
 
 using namespace std;
 
 void run_Sieve_of_Eratosthenes_Tree() {
-    set<int> dataTree = {4, 2, 9, 1, 5}; // Automatically sorted (BST properties)
+    int n = 50;
+    vector<bool> is_prime(n + 1, true);
+    is_prime[0] = is_prime[1] = false;
     
-    // Process tree elements
-    cout << "Processed Tree using Sieve of Eratosthenes principles." << endl;
+    for (int p = 2; p * p <= n; p++) {
+        if (is_prime[p]) {
+            for (int i = p * p; i <= n; i += p)
+                is_prime[i] = false;
+        }
+    }
+    
+    set<int> primeTree;
+    for (int p = 2; p <= n; p++) {
+        if (is_prime[p]) primeTree.insert(p);
+    }
+    
+    cout << "Primes in Tree: ";
+    for (int p : primeTree) cout << p << " ";
+    cout << endl;
 }
 ```
